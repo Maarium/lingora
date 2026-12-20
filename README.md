@@ -407,3 +407,12 @@ Uploaded images are compressed and stored as data URLs.
 Browser storage quotas apply.
 No backend, database or server-side authentication is implemented.
 
+
+### Final QA — Bug Fixes
+
+- Improved image URL resolution for uploaded product images.
+- Added support for browser-generated image data URLs.
+- Rebuilt footer navigation using React Router.
+- Added route-based scroll restoration.
+- Improved footer responsiveness and accessibility.
+

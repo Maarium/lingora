@@ -1,3 +1,5 @@
+import ScrollToTop from './components/common/ScrollToTop'
+import AboutPage from './pages/AboutPage'
 import AdminPage from './pages/admin/AdminPage'
 import CartPage from './pages/CartPage'
 import WishlistPage from './pages/WishlistPage'
@@ -33,6 +35,7 @@ function PendingPage({ title }: { title: string }) {
 function App() {
   return (
     <HashRouter>
+<ScrollToTop />
       <Routes>
 <Route path="/admin" element={<AdminPage />} />
         <Route element={<StorefrontLayout />}>
@@ -40,7 +43,7 @@ function App() {
           <Route path="collections" element={<CatalogPage />} />
           <Route path="collections/:category" element={<CatalogPage />} />
           <Route path="products/:id" element={<ProductDetailsPage />} />
-          <Route path="about" element={<PendingPage title="Our Story" />} />
+          <Route path="about" element={<AboutPage />} />
           <Route path="search" element={<CatalogPage />} />
           <Route path="wishlist" element={<WishlistPage />} />
           <Route path="cart" element={<CartPage />} />

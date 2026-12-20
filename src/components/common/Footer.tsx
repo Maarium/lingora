@@ -1,54 +1,79 @@
 import { Link } from 'react-router-dom'
 
 const collections = [
-  { label: 'Living Room', to: '/collections/living' },
-  { label: 'Bedroom', to: '/collections/bedroom' },
-  { label: 'Dining Room', to: '/collections/dining' },
+  { name: 'All Furniture', path: '/collections' },
+  { name: 'Living Room', path: '/collections/living' },
+  { name: 'Bedroom', path: '/collections/bedroom' },
+  { name: 'Dining Room', path: '/collections/dining' },
+]
+
+const customerLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'About Lingora', path: '/about' },
+  { name: 'Search Products', path: '/search' },
+  { name: 'Wishlist', path: '/wishlist' },
+  { name: 'Shopping Cart', path: '/cart' },
+  { name: 'Admin Access', path: '/admin' },
 ]
 
 export default function Footer() {
   return (
     <footer className="bg-charcoal text-ivory">
-      <div className="page-container grid gap-12 py-16 md:grid-cols-3">
-        <div>
-          <Link
-            to="/"
-            className="font-display text-4xl tracking-[0.15em]"
-          >
-            LINGORA
-          </Link>
+      <div className="page-container py-14 md:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link to="/" className="font-display text-4xl tracking-widest">
+              LINGORA
+            </Link>
+            <p className="mt-4 text-sm text-gold">
+              Timeless Craft. Inspired Living.
+            </p>
+            <p className="mt-5 text-sm leading-relaxed text-sand">
+              Thoughtfully designed furniture for beautiful,
+              comfortable and enduring spaces.
+            </p>
+          </div>
 
-          <p className="mt-5 max-w-xs text-sm leading-7 text-sand">
-            Thoughtfully designed furniture for beautiful spaces
-            and meaningful everyday living.
-          </p>
-        </div>
+          <div>
+            <h2 className="mb-5 font-display text-2xl">Collections</h2>
+            <nav aria-label="Footer collections" className="flex flex-col gap-3">
+              {collections.map((item) => (
+                <Link key={item.path} to={item.path}
+                  className="text-sm text-sand transition hover:text-white">
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-        <div>
-          <h2 className="mb-6 text-2xl">Collections</h2>
-          <div className="flex flex-col gap-4 text-sm text-sand">
-            {collections.map((item) => (
-              <Link key={item.to} to={item.to} className="hover:text-white">
-                {item.label}
-              </Link>
-            ))}
+          <div>
+            <h2 className="mb-5 font-display text-2xl">Explore</h2>
+            <nav aria-label="Footer navigation" className="flex flex-col gap-3">
+              {customerLinks.map((item) => (
+                <Link key={item.path} to={item.path}
+                  className="text-sm text-sand transition hover:text-white">
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div>
+            <h2 className="mb-5 font-display text-2xl">Our Philosophy</h2>
+            <p className="text-sm leading-relaxed text-sand">
+              Natural inspiration, timeless design and thoughtful
+              details for contemporary living.
+            </p>
+            <Link to="/about"
+              className="mt-5 inline-block border-b border-gold pb-1 text-sm text-gold">
+              Discover our story
+            </Link>
           </div>
         </div>
 
-        <div>
-          <h2 className="mb-6 text-2xl">Discover Lingora</h2>
-          <div className="flex flex-col gap-4 text-sm text-sand">
-            <Link to="/about">Our Story</Link>
-            <Link to="/wishlist">Your Wishlist</Link>
-            <Link to="/cart">Shopping Bag</Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="page-container flex flex-wrap justify-between gap-4 py-6 text-xs text-sand">
+        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-xs text-sand">
           <p>© {new Date().getFullYear()} LINGORA. All rights reserved.</p>
-          <p>Designed for inspired living.</p>
+          <p>Furniture e-commerce demonstration.</p>
         </div>
       </div>
     </footer>
