@@ -1,0 +1,201 @@
+# LINGORA — Furniture & Living
+
+> Timeless Craft. Inspired Living.
+
+LINGORA is a premium, frontend-only furniture e-commerce
+application designed for Pakistani and international markets.
+
+## Project Overview
+
+The project combines contemporary luxury, refined visual
+design, responsive interfaces, and intuitive product discovery
+with a browser-based product management dashboard.
+
+### Reference Websites
+
+- Kalamkaar: https://kalamkaar.com/
+- Interwood: https://interwood.pk/
+
+These websites serve as design and functional references.
+LINGORA maintains its own independent brand identity.
+
+## Project Objectives
+
+- Deliver a premium and responsive furniture storefront.
+- Implement product browsing, filtering, and search.
+- Provide product details, wishlist, and shopping cart.
+- Develop an admin dashboard with product CRUD operations.
+- Persist application data using browser-side storage.
+- Maintain a modular and scalable frontend architecture.
+- Document and version-control every development milestone.
+
+## Technology Stack
+
+| Technology | Version | Purpose |
+|---|---|---|
+| React | 19.3.1 | User interface |
+| TypeScript | 6.0.3 | Type safety |
+| Vite | 8.4.4 | Build tooling |
+| Tailwind CSS | 4.3.5 | Styling |
+| React Router | 7.18.8 | Navigation |
+| Zustand | 5.1.0 | State management |
+| Motion | 15.0.3 | Animation |
+| Lucide React | 1.94.0 | Icons |
+| React Hook Form | 7.94.0 | Form management |
+| Zod | 4.6.7 | Validation |
+| idb | 8.0.4 | IndexedDB integration |
+| ESLint | 10.17.0 | Code quality |
+
+## Architecture
+
+The application follows a modular, component-based,
+client-side architecture.
+
+Planned source organization:
+
+    src/
+      assets/
+      components/
+        common/
+        product/
+        ui/
+      data/
+      features/
+        admin/
+        cart/
+        catalog/
+        wishlist/
+      hooks/
+      layouts/
+      pages/
+        admin/
+      services/
+      store/
+      styles/
+      types/
+      utils/
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 22.23.2 (verified development version)
+- npm 10.9.8
+- Git
+- Visual Studio Code
+
+### Installation
+
+    git clone https://github.com/Maarium/lingora.git
+    cd lingora
+    npm ci
+    npm run dev
+
+Development URL: http://localhost:5173/
+
+### Quality Commands
+
+    npm run build
+    npm run lint
+    npm run preview
+
+## Brand Identity
+
+- Brand: LINGORA
+- Tagline: Timeless Craft. Inspired Living.
+- Positioning: Contemporary luxury furniture
+- Primary currency: PKR
+- Design direction: Quiet luxury
+
+### Brand Palette
+
+| Color | Hex |
+|---|---|
+| Ivory | #F5F1E8 |
+| Sand | #D6C7B4 |
+| Walnut | #594334 |
+| Charcoal | #22221F |
+| Champagne Gold | #B49A69 |
+
+## Development Roadmap
+
+- [x] Step 01: Project initialization and configuration
+- [ ] Step 02: Design system and reusable components
+- [ ] Step 03: Premium homepage
+- [ ] Step 04: Product catalog and product details
+- [ ] Step 05: Shopping cart and wishlist
+- [ ] Step 06: Admin dashboard and product CRUD
+- [ ] Step 07: Responsive design and quality assurance
+- [ ] Step 08: Production deployment and documentation
+
+## Development Activity Log
+
+### Step 01 — Project Initialization
+
+**Date:** December 20, 2026
+
+**Objective:** Establish a stable, maintainable frontend
+foundation for subsequent development.
+
+**Implementation:**
+
+- Finalized the LINGORA brand identity.
+- Verified local GitHub CLI authentication.
+- Verified Node.js, npm, and Git installations.
+- Initialized React and TypeScript using Vite.
+- Installed application and development dependencies.
+- Established modular source directory structure.
+- Configured Tailwind CSS with the Vite plugin.
+- Replaced the default starter interface.
+- Established an initial branded application foundation.
+- Created project documentation.
+
+**Validation Results:**
+
+| Check | Result |
+|---|---|
+| TypeScript compilation | Passed |
+| Production build | Passed |
+| ESLint | Passed |
+| npm installation audit | 0 vulnerabilities reported |
+| Build duration | 295 ms |
+| JavaScript bundle | 219.02 kB |
+| Gzipped JavaScript | 68.41 kB |
+| Gzipped CSS | 2.19 kB |
+
+**Architectural Decisions:**
+
+- Vite selected for client-side application development.
+- TypeScript selected for maintainability and type safety.
+- Tailwind CSS selected for consistent responsive styling.
+- IndexedDB selected for planned product persistence.
+- No backend, server API, or external database.
+
+**Status:** Implementation and validation completed.
+GitHub publication is the final milestone checkpoint.
+
+## Known Limitations
+
+- Admin authentication will be demonstrative, not secure
+  server-side authentication.
+- Product changes will persist locally in the browser.
+- Product data will not automatically synchronize across devices.
+- Real payment processing is outside the project scope.
+- Brand trademark and domain availability remain unverified.
+
+## Version Control Strategy
+
+Each development milestone follows:
+
+Plan -> Develop -> Test -> Document -> Commit -> Push
+
+Conventional commit messages will be used throughout
+the development lifecycle.
+
+## Project Ownership
+
+GitHub: https://github.com/Maarium
+
+Project: LINGORA — Furniture & Living
+
+Copyright 2026 LINGORA.
