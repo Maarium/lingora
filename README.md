@@ -120,7 +120,7 @@ Development URL: http://localhost:5173/
 ## Development Roadmap
 
 - [x] Step 01: Project initialization and configuration
-- [ ] Step 02: Design system and reusable components
+- [x] Step 02: Design system and reusable components
 - [ ] Step 03: Premium homepage
 - [ ] Step 04: Product catalog and product details
 - [ ] Step 05: Shopping cart and wishlist
@@ -199,3 +199,57 @@ GitHub: https://github.com/Maarium
 Project: LINGORA — Furniture & Living
 
 Copyright 2026 LINGORA.
+
+### Step 02 — Premium Design System
+
+**Date:** December 20, 2026
+
+**Objective:** Establish a consistent, accessible and reusable
+visual foundation for the LINGORA storefront.
+
+**Implementation:**
+
+- Established centralized Tailwind CSS design tokens.
+- Defined the LINGORA luxury color palette.
+- Integrated locally hosted variable fonts using Fontsource.
+- Selected Cormorant Garamond for display typography.
+- Selected Manrope for interface and body typography.
+- Established responsive container and spacing utilities.
+- Added visible keyboard focus indicators.
+- Added reduced-motion accessibility preferences.
+- Implemented reusable Button component.
+- Implemented reusable SectionHeading component.
+- Implemented reusable Logo component.
+- Implemented reusable Container component.
+- Integrated design components into the application foundation.
+
+**Architectural Decisions:**
+
+- Centralized design tokens instead of repeated color values.
+- Component composition for maintainable interfaces.
+- Locally hosted typography to reduce external dependencies.
+- Responsive spacing and accessible interaction states.
+
+**Previous Milestone Publication:**
+
+- Repository: https://github.com/Maarium/lingora
+- Visibility: Public
+- Branch: main
+- Step 01 commit: 8fd885d
+- Publication status: Verified
+
+**Initial Validation:**
+
+- Production build: Passed.
+- ESLint: Passed.
+- Font asset generation: Passed.
+- Initial design system build duration: 292 ms.
+
+**Known Limitations:**
+
+- Final storefront navigation is not implemented yet.
+- Product collections and imagery are pending.
+- Visual and responsive browser testing remains pending.
+
+
+**Integrated Validation:** Production build and ESLint passed.
