@@ -19,8 +19,8 @@ const customerLinks = [
 export default function Footer() {
   return (
     <footer className="bg-charcoal text-ivory">
-      <div className="page-container py-14 md:py-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="page-container py-8 md:py-20">
+        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
           <div>
             <Link to="/" className="font-display text-4xl tracking-widest">
               LINGORA
@@ -35,8 +35,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-5 font-display text-2xl">Collections</h2>
-            <nav aria-label="Footer collections" className="flex flex-col gap-3">
+            <h2 className="mb-3 font-display text-2xl">Collections</h2>
+            <nav aria-label="Footer collections" className="flex flex-col gap-1 md:gap-3">
               {collections.map((item) => (
                 <Link key={item.path} to={item.path}
                   className="text-sm text-sand transition hover:text-white">
@@ -47,8 +47,8 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-5 font-display text-2xl">Explore</h2>
-            <nav aria-label="Footer navigation" className="flex flex-col gap-3">
+            <h2 className="mb-3 font-display text-2xl">Explore</h2>
+            <nav aria-label="Footer navigation" className="flex flex-col gap-1 md:gap-3">
               {customerLinks.map((item) => (
                 <Link key={item.path} to={item.path}
                   className="text-sm text-sand transition hover:text-white">
@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-5 font-display text-2xl">Our Philosophy</h2>
+            <h2 className="mb-3 font-display text-2xl">Our Philosophy</h2>
             <p className="text-sm leading-relaxed text-sand">
               Natural inspiration, timeless design and thoughtful
               details for contemporary living.
@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-xs text-sand">
+        <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-xs text-sand">
           <p>© {new Date().getFullYear()} LINGORA. All rights reserved.</p>
           <p>Furniture e-commerce demonstration.</p>
         </div>

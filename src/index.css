@@ -159,3 +159,67 @@
   }
 }
 
+
+/* Targeted mobile layout corrections */
+
+@media (max-width: 640px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .page-container {
+    width: calc(100% - 32px);
+    max-width: 100%;
+  }
+
+  .section-spacing {
+    padding-block: 32px;
+  }
+
+  main {
+    min-width: 0;
+  }
+
+  main h1 {
+    font-size: clamp(2.25rem, 9vw, 3rem);
+    line-height: 1.15;
+  }
+
+  main article {
+    min-width: 0;
+  }
+
+  main article h2 {
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    background-color: #22221F;
+    color: #F5F1E8;
+  }
+
+  footer nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  footer p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    max-width: 100%;
+  }
+}
+

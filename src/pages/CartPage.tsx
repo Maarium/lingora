@@ -31,38 +31,38 @@ export default function CartPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
+        <div className="grid gap-6 lg:gap-10 lg:grid-cols-[2fr_1fr]">
           <div className="space-y-4">
             {cart.map((item) => {
               const product = products.find((p) => p.id === item.productId)
               return (
-                <article key={item.productId} className="flex flex-wrap items-center gap-4 border-b border-line pb-5">
+                <article key={item.productId} className="grid grid-cols-[80px_minmax(0,1fr)] items-start gap-3 border-b border-line py-5 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
                   {product && (
                     <Link to={`/products/${product.id}`}>
-                      <img src={getImageUrl(product.image)} alt={product.name} className="h-28 w-24 object-cover" />
+                      <img src={getImageUrl(product.image)} alt={product.name} className="h-28 w-20 rounded-sm object-cover sm:w-24" />
                     </Link>
                   )}
-                  <div className="min-w-32 flex-1">
+                  <div className="min-w-0 flex-1">
                     <h2 className="font-display text-2xl">{product?.name ?? 'Removed product'}</h2>
                     <p className="text-sm text-muted">
                       {product?.inStock ? formatPrice(product.price) : 'Unavailable'}
                     </p>
                     <div className="mt-3 flex items-center gap-3">
-                      <button aria-label="Decrease quantity" onClick={() => updateQuantity(item.productId, item.quantity - 1)} className="border border-line p-2"><Minus size={15} /></button>
+                      <button aria-label="Decrease quantity" onClick={() => updateQuantity(item.productId, item.quantity - 1)} className="flex h-11 w-11 items-center justify-center border border-line"><Minus size={15} /></button>
                       <span>{item.quantity}</span>
-                      <button aria-label="Increase quantity" disabled={!product?.inStock || item.quantity >= 99} onClick={() => updateQuantity(item.productId, item.quantity + 1)} className="border border-line p-2 disabled:opacity-40"><Plus size={15} /></button>
+                      <button aria-label="Increase quantity" disabled={!product?.inStock || item.quantity >= 99} onClick={() => updateQuantity(item.productId, item.quantity + 1)} className="flex h-11 w-11 items-center justify-center border border-line disabled:opacity-40"><Plus size={15} /></button>
                     </div>
                   </div>
-                  <span className="font-semibold">{product?.inStock ? formatPrice(product.price * item.quantity) : '—'}</span>
+                  <span className="break-words text-sm font-semibold sm:text-base">{product?.inStock ? formatPrice(product.price * item.quantity) : '—'}</span>
                   <button aria-label="Remove product" onClick={() => removeFromCart(item.productId)} className="p-2 text-muted hover:text-error"><Trash2 size={19} /></button>
                 </article>
               )
             })}
             <button onClick={clearCart} className="text-sm text-muted underline">Clear cart</button>
           </div>
-          <aside className="h-fit bg-cream p-7">
+          <aside className="h-fit min-w-0 border border-line bg-cream p-4 sm:p-7">
             <h2 className="mb-6 font-display text-3xl">Order Summary</h2>
-            <div className="flex justify-between border-b border-line pb-4">
+            <div className="flex flex-wrap justify-between gap-3 border-b border-line pb-4">
               <span>Subtotal</span><strong>{formatPrice(subtotal)}</strong>
             </div>
             <p className="my-5 text-sm text-muted">Delivery charges are not included.</p>
