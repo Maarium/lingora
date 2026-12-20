@@ -1,3 +1,5 @@
+import ProductCard from '../components/product/ProductCard'
+import { useProductStore } from '../store/productStore'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Container from '../components/ui/Container'
@@ -26,34 +28,10 @@ const collections = [
   },
 ]
 
-const featuredProducts = [
-  {
-    id: 'terra-coffee-table',
-    name: 'Terra Coffee Table',
-    category: 'Living Room',
-    price: 65000,
-    image: 'products/coffee-table.webp',
-  },
-  {
-    id: 'aurora-sofa',
-    name: 'Aurora Sofa',
-    category: 'Living Room',
-    price: 185000,
-    image: 'products/sofa.webp',
-  },
-  {
-    id: 'luna-armchair',
-    name: 'Luna Armchair',
-    category: 'Living Room',
-    price: 85000,
-    image: 'products/armchair.webp',
-  },
-]
-
-const formatPrice = (price: number) =>
-  `PKR ${price.toLocaleString('en-PK')}`
-
 export default function HomePage() {
+  const products = useProductStore((state) => state.products)
+  const featuredProducts = products.filter((product) => product.featured)
+
   return (
     <>
       {/* Hero Banner */}
@@ -150,35 +128,7 @@ export default function HomePage() {
 
           <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {featuredProducts.map((product) => (
-              <article key={product.id} className="group">
-                <Link
-                  to={`/products/${product.id}`}
-                  className="block overflow-hidden bg-sand"
-                >
-                  <img
-                    src={`${imageBase}${product.image}`}
-                    alt={product.name}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                </Link>
-
-                <div className="py-6">
-                  <p className="text-xs uppercase tracking-widest text-muted">
-                    {product.category}
-                  </p>
-
-                  <Link to={`/products/${product.id}`}>
-                    <h3 className="mt-2 text-3xl text-walnut">
-                      {product.name}
-                    </h3>
-                  </Link>
-
-                  <p className="mt-3 text-sm font-semibold text-walnut">
-                    {formatPrice(product.price)}
-                  </p>
-                </div>
-              </article>
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
 

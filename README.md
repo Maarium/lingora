@@ -309,3 +309,57 @@ furniture storefront using the established LINGORA design system.
 - Comprehensive responsive and accessibility testing
   is scheduled for Step 07.
 
+
+### Milestone 04 — Product Catalog & Product Details
+
+**Date:** December 20, 2026
+
+**Status:** Implementation and functional QA completed.
+
+#### Implementation
+
+- Established a centralized TypeScript product model.
+- Implemented Zustand product state management.
+- Added browser-based product persistence.
+- Established product CRUD state operations.
+- Created reusable product card components.
+- Connected homepage featured products to the shared store.
+- Implemented dynamic product detail routes.
+- Added category-based product navigation.
+- Implemented live product search.
+- Added ascending and descending price sorting.
+- Implemented stock availability filtering.
+- Added out-of-stock indicators and empty-state handling.
+- Expanded the inventory from 3 to 12 products.
+- Integrated nine additional AI-generated furniture images.
+- Optimized product imagery using WebP.
+- Archived original PNG assets outside the repository.
+
+#### Product Inventory
+
+| Category | Total | In Stock | Out of Stock |
+|----------|------:|---------:|-------------:|
+| Living Room | 4 | 3 | 1 |
+| Bedroom | 4 | 3 | 1 |
+| Dining Room | 4 | 2 | 2 |
+| Total | 12 | 8 | 4 |
+
+#### Quality Assurance
+
+- Production build and ESLint checks passed during development.
+- All 12 product images verified.
+- Category navigation verified.
+- Search and price sorting verified.
+- Stock availability filtering verified.
+- Product detail navigation verified.
+- Basic inventory persistence verified after refresh.
+
+#### Known Limitations
+
+- Product specifications and prices are demonstration data.
+- Product imagery is AI-generated.
+- Inventory persistence is browser-specific.
+- Full CRUD persistence testing is scheduled for Milestone 06.
+- Cart and wishlist functionality is scheduled for Milestone 05.
+- Comprehensive responsive and accessibility testing remains pending.
+

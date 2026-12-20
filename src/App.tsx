@@ -1,3 +1,5 @@
+import ProductDetailsPage from './pages/ProductDetailsPage'
+import CatalogPage from './pages/CatalogPage'
 import {
   HashRouter,
   Routes,
@@ -31,11 +33,11 @@ function App() {
       <Routes>
         <Route element={<StorefrontLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="collections" element={<PendingPage title="Collections" />} />
-          <Route path="collections/:category" element={<PendingPage title="Collection" />} />
-          <Route path="products/:id" element={<PendingPage title="Product Details" />} />
+          <Route path="collections" element={<CatalogPage />} />
+          <Route path="collections/:category" element={<CatalogPage />} />
+          <Route path="products/:id" element={<ProductDetailsPage />} />
           <Route path="about" element={<PendingPage title="Our Story" />} />
-          <Route path="search" element={<PendingPage title="Search" />} />
+          <Route path="search" element={<CatalogPage />} />
           <Route path="wishlist" element={<PendingPage title="Wishlist" />} />
           <Route path="cart" element={<PendingPage title="Shopping Bag" />} />
           <Route path="*" element={<PendingPage title="Page Not Found" />} />
