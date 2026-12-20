@@ -1,34 +1,47 @@
-import Logo from './components/common/Logo'
-import Container from './components/ui/Container'
-import Button from './components/ui/Button'
-import SectionHeading from './components/ui/SectionHeading'
+import {
+  HashRouter,
+  Routes,
+  Route,
+  Link,
+} from 'react-router-dom'
+import StorefrontLayout from './layouts/StorefrontLayout'
+import HomePage from './pages/HomePage'
+
+function PendingPage({ title }: { title: string }) {
+  return (
+    <section className="page-container py-28 text-center">
+      <p className="eyebrow mb-5">Lingora Furniture & Living</p>
+      <h1 className="text-5xl md:text-7xl">{title}</h1>
+      <p className="mt-6 text-muted">
+        This section is currently under development.
+      </p>
+      <Link
+        to="/"
+        className="mt-8 inline-block border-b border-walnut pb-2 text-sm text-walnut"
+      >
+        Return to homepage
+      </Link>
+    </section>
+  )
+}
 
 function App() {
   return (
-    <main className="flex min-h-screen items-center bg-ivory">
-      <Container className="py-20 text-center">
-        <Logo />
-
-        <div className="mx-auto mt-16 max-w-2xl">
-          <SectionHeading
-            eyebrow="The art of fine living"
-            title="Timeless Craft. Inspired Living."
-            description="Thoughtfully designed furniture, exceptional materials and enduring craftsmanship."
-          />
-
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button disabled>Explore Collections</Button>
-            <Button variant="secondary" disabled>
-              Discover Lingora
-            </Button>
-          </div>
-        </div>
-
-        <p className="mt-16 text-xs tracking-widest text-muted">
-          COLLECTIONS COMING SOON
-        </p>
-      </Container>
-    </main>
+    <HashRouter>
+      <Routes>
+        <Route element={<StorefrontLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="collections" element={<PendingPage title="Collections" />} />
+          <Route path="collections/:category" element={<PendingPage title="Collection" />} />
+          <Route path="products/:id" element={<PendingPage title="Product Details" />} />
+          <Route path="about" element={<PendingPage title="Our Story" />} />
+          <Route path="search" element={<PendingPage title="Search" />} />
+          <Route path="wishlist" element={<PendingPage title="Wishlist" />} />
+          <Route path="cart" element={<PendingPage title="Shopping Bag" />} />
+          <Route path="*" element={<PendingPage title="Page Not Found" />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   )
 }
 
