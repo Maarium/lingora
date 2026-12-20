@@ -377,3 +377,33 @@ furniture storefront using the established LINGORA design system.
 - Created responsive cart and wishlist pages.
 - Implemented demonstration checkout without payment processing.
 
+
+### Milestone 06 — Administration & Product CRUD
+
+**Date:** December 20, 2026
+
+- Implemented a dedicated administration dashboard.
+- Added demonstration login and logout.
+- Implemented inventory statistics and search.
+- Implemented product creation, reading, editing and deletion.
+- Added product image upload and WebP compression.
+- Added price, description, material and dimension management.
+- Implemented stock and featured product management.
+- Connected administrative changes to the storefront.
+- Added JSON inventory export.
+- Implemented browser-local inventory persistence.
+
+#### Administration
+
+Route: /#/admin
+
+Demonstration password: lingora2026
+
+#### Security and Storage Limitations
+
+Authentication is demonstration-only and is not a security boundary.
+Product changes are stored locally in the browser.
+Uploaded images are compressed and stored as data URLs.
+Browser storage quotas apply.
+No backend, database or server-side authentication is implemented.
+

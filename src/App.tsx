@@ -1,3 +1,4 @@
+import AdminPage from './pages/admin/AdminPage'
 import CartPage from './pages/CartPage'
 import WishlistPage from './pages/WishlistPage'
 import ProductDetailsPage from './pages/ProductDetailsPage'
@@ -33,6 +34,7 @@ function App() {
   return (
     <HashRouter>
       <Routes>
+<Route path="/admin" element={<AdminPage />} />
         <Route element={<StorefrontLayout />}>
           <Route index element={<HomePage />} />
           <Route path="collections" element={<CatalogPage />} />
