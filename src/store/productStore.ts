@@ -6,7 +6,10 @@ import { initialProducts } from '../data/products'
 interface ProductState {
   products: Product[]
   addProduct: (product: Product) => void
-  updateProduct: (id: string, changes: Partial<Omit<Product, 'id' | 'createdAt'>>) => void
+  updateProduct: (
+    id: string,
+    changes: Partial<Omit<Product, 'id' | 'createdAt'>>
+  ) => void
   deleteProduct: (id: string) => void
   resetProducts: () => void
 }
@@ -14,7 +17,7 @@ interface ProductState {
 export const useProductStore = create<ProductState>()(
   persist(
     (set) => ({
-      products: initialProducts,
+      products: [...initialProducts],
 
       addProduct: (product) =>
         set((state) => ({
@@ -42,31 +45,25 @@ export const useProductStore = create<ProductState>()(
         })),
 
       resetProducts: () =>
-        set({ products: initialProducts }),
+        set({ products: [...initialProducts] }),
     }),
     {
       name: 'lingora-products',
-      version: 2,
-      migrate: (persistedState, version) => {
-        const state = persistedState as Partial<ProductState>
-        const existing = state.products ?? []
+      version: 3,
 
-        if (version < 2) {
-          const ids = new Set(existing.map((product) => product.id))
+      migrate: (persistedState) => {
+        const state = persistedState as Partial<ProductState> | undefined
 
-          return {
-            ...state,
-            products: [
-              ...existing,
-              ...initialProducts.filter(
-                (product) => !ids.has(product.id)
-              ),
-            ],
-          }
+        return {
+          products: Array.isArray(state?.products)
+            ? state.products
+            : [...initialProducts],
         }
-
-        return state
       },
+
+      partialize: (state) => ({
+        products: state.products,
+      }),
     }
   )
 )

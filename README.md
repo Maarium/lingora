@@ -478,3 +478,14 @@ shopping cart, wishlist and administrative product CRUD.
 - Improved footer typography and navigation spacing.
 - Preserved existing desktop styling and shopping functionality.
 
+
+### Milestone 10 — Inventory Persistence Correction
+
+**Date:** December 20, 2026
+
+- Upgraded product storage schema to version 3.
+- Removed automatic restoration of deleted default products.
+- Preserved existing administrative inventory changes.
+- Improved inventory persistence.
+- Verified deletion of an original catalog product.
+
