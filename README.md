@@ -363,3 +363,17 @@ furniture storefront using the established LINGORA design system.
 - Cart and wishlist functionality is scheduled for Milestone 05.
 - Comprehensive responsive and accessibility testing remains pending.
 
+
+### Milestone 05 — Shopping Cart & Wishlist
+
+**Date:** December 20, 2026
+
+- Implemented persistent shopping state using Zustand.
+- Added cart and wishlist actions to product components.
+- Implemented quantity controls and automatic PKR subtotals.
+- Added product removal and cart clearing.
+- Implemented dynamic shopping counters.
+- Added stock-aware shopping controls.
+- Created responsive cart and wishlist pages.
+- Implemented demonstration checkout without payment processing.
+

@@ -1,3 +1,4 @@
+import ProductActions from '../components/product/ProductActions'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import Container from '../components/ui/Container'
@@ -95,7 +96,8 @@ export default function ProductDetailsPage() {
             </p>
           </div>
         </div>
-      </Container>
+      <div className="mx-auto mt-6 max-w-lg"><ProductActions product={product} /></div>
+</Container>
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import CartPage from './pages/CartPage'
+import WishlistPage from './pages/WishlistPage'
 import ProductDetailsPage from './pages/ProductDetailsPage'
 import CatalogPage from './pages/CatalogPage'
 import {
@@ -38,8 +40,8 @@ function App() {
           <Route path="products/:id" element={<ProductDetailsPage />} />
           <Route path="about" element={<PendingPage title="Our Story" />} />
           <Route path="search" element={<CatalogPage />} />
-          <Route path="wishlist" element={<PendingPage title="Wishlist" />} />
-          <Route path="cart" element={<PendingPage title="Shopping Bag" />} />
+          <Route path="wishlist" element={<WishlistPage />} />
+          <Route path="cart" element={<CartPage />} />
           <Route path="*" element={<PendingPage title="Page Not Found" />} />
         </Route>
       </Routes>

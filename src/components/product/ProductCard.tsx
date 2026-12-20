@@ -1,3 +1,4 @@
+import ProductActions from './ProductActions'
 import { Link } from 'react-router-dom'
 import type { Product } from '../../types/product'
 import {
@@ -13,7 +14,8 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group">
-      <Link
+      <div>
+<Link
         to={`/products/${product.id}`}
         className="relative block overflow-hidden bg-sand"
       >
@@ -41,6 +43,8 @@ export default function ProductCard({ product }: ProductCardProps) {
             {product.name}
           </h3>
         </Link>
+<ProductActions product={product} />
+</div>
 
         <p className="mt-3 text-sm font-semibold text-walnut">
           {formatPrice(product.price)}
