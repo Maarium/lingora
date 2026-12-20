@@ -416,3 +416,40 @@ No backend, database or server-side authentication is implemented.
 - Added route-based scroll restoration.
 - Improved footer responsiveness and accessibility.
 
+
+### Milestone 08 — Deployment & Project Delivery
+
+**Date:** December 20, 2026
+
+- Configured GitHub Pages production base path.
+- Established automated CI/CD using GitHub Actions.
+- Configured automated linting and production builds.
+- Prepared static website deployment.
+- Documented demonstration access and production limitations.
+
+## Live Demonstration
+
+- Storefront: https://maarium.github.io/lingora/
+- Admin Dashboard: https://maarium.github.io/lingora/#/admin
+- Demo Password: lingora2026
+- Repository: https://github.com/Maarium/lingora
+
+## Project Delivery Summary
+
+LINGORA is a frontend-only premium furniture e-commerce demonstration
+built with React, TypeScript, Vite, Tailwind CSS and Zustand.
+
+Core features include responsive storefront pages, 12 initial products,
+category navigation, search, filtering, sorting, product details,
+shopping cart, wishlist and administrative product CRUD.
+
+## Known Limitations
+
+- Browser-local data persistence.
+- Demonstration authentication.
+- No backend or shared database.
+- No real payment processing.
+- Browser storage limits apply to uploaded images.
+- AI-generated product imagery and demonstration specifications.
+- Comprehensive production security and accessibility audits remain pending.
+
