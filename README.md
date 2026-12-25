@@ -11,14 +11,6 @@ The project combines contemporary luxury, refined visual
 design, responsive interfaces, and intuitive product discovery
 with a browser-based product management dashboard.
 
-### Reference Websites
-
-- Kalamkaar: https://kalamkaar.com/
-- Interwood: https://interwood.pk/
-
-These websites serve as design and functional references.
-LINGORA maintains its own independent brand identity.
-
 ## Project Objectives
 
 - Deliver a premium and responsive furniture storefront.
