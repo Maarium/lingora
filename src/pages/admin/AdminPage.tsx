@@ -324,9 +324,7 @@ setNewCategory('')
               <label className="space-y-2 text-sm">Price (PKR)
 <input
   required
-  type="number"
-  min="1"
-  step="1"
+  type="text" pattern="[0-9]+([.][0-9]{1,2})?" inputMode="decimal"
   className={`${inputClass} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
   value={form.price || ''}
   onChange={(e) =>
