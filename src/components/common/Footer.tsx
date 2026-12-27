@@ -1,11 +1,5 @@
+import { useCategories, getCategoryLabel } from '../../hooks/useCategories'
 import { Link } from 'react-router-dom'
-
-const collections = [
-  { name: 'All Furniture', path: '/collections' },
-  { name: 'Living Room', path: '/collections/living' },
-  { name: 'Bedroom', path: '/collections/bedroom' },
-  { name: 'Dining Room', path: '/collections/dining' },
-]
 
 const customerLinks = [
   { name: 'Home', path: '/' },
@@ -17,6 +11,15 @@ const customerLinks = [
 ]
 
 export default function Footer() {
+  const dynamicCategories = useCategories()
+  const collections = [
+    { name: 'All Furniture', path: '/collections' },
+    ...dynamicCategories.map(category => ({
+      name: getCategoryLabel(category),
+      path: '/collections/' + encodeURIComponent(category)
+    }))
+  ]
+
   return (
     <footer className="bg-charcoal text-ivory">
       <div className="page-container py-8 md:py-20">

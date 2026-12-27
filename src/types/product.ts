@@ -1,5 +1,4 @@
-export type ProductCategory = 'living' | 'bedroom' | 'dining'
-
+export type ProductCategory = string
 export interface Product {
   id: string
   name: string

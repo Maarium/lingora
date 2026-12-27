@@ -1,17 +1,66 @@
+import { useCategories, getCategoryLabel } from '../../hooks/useCategories'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, Heart, ShoppingBag, Search } from 'lucide-react'
-
-const navigation = [
-  { label: 'Home', to: '/' },
-  { label: 'Living', to: '/collections/living' },
-  { label: 'Bedroom', to: '/collections/bedroom' },
-  { label: 'Dining', to: '/collections/dining' },
-  { label: 'About', to: '/about' },
-]
+import { Menu, X, Heart, ShoppingBag, Search, ChevronDown } from 'lucide-react'
 
 export default function Header() {
+  const dynamicCategories = useCategories()
+  const defaultCategories = ['living', 'bedroom', 'dining']
+
+  const additionalCategories = dynamicCategories.filter(
+    category => !defaultCategories.includes(category)
+  )
+  const navigation = [
+    { label: 'Home', to: '/' },
+    ...defaultCategories.map(category => ({
+      label: getCategoryLabel(category),
+      to: '/collections/' + encodeURIComponent(category)
+    })),
+    { label: 'About', to: '/about' }
+  ]
+
   const [menuOpen, setMenuOpen] = useState(false)
+
+  function renderMoreCollections(mobile = false) {
+    if (additionalCategories.length === 0) return null
+
+    return (
+      <details className={mobile ? 'border-b border-line' : 'relative'}>
+        <summary
+          className={`flex cursor-pointer list-none items-center gap-2 uppercase tracking-widest text-walnut [&::-webkit-details-marker]:hidden ${
+            mobile ? 'py-4 text-sm' : 'text-xs font-semibold'
+          }`}
+        >
+          More Collections
+          <ChevronDown size={14} />
+        </summary>
+
+        <div
+          className={mobile
+            ? 'max-h-72 overflow-y-auto pb-3 pl-4'
+            : 'absolute left-0 top-full z-50 mt-3 max-h-80 min-w-56 overflow-y-auto border border-line bg-cream p-2 shadow-lg'}
+        >
+          {additionalCategories.map(category => (
+            <NavLink
+              key={category}
+              to={'/collections/' + encodeURIComponent(category)}
+              onClick={(event) => {
+                event.currentTarget.closest('details')?.removeAttribute('open')
+                setMenuOpen(false)
+              }}
+              className={({ isActive }) =>
+                `block px-4 py-3 text-sm transition-colors hover:bg-sand ${
+                  isActive ? 'font-semibold text-walnut' : 'text-muted'
+                }`
+              }
+            >
+              {getCategoryLabel(category)}
+            </NavLink>
+          ))}
+        </div>
+      </details>
+    )
+  }
 
   return (
     <header className="sticky top-0 z-50 bg-cream">
@@ -53,6 +102,7 @@ export default function Header() {
               {item.label}
             </NavLink>
           ))}
+          {renderMoreCollections()}
         </nav>
 
         <div className="flex items-center gap-4 text-walnut">
@@ -89,6 +139,7 @@ export default function Header() {
               {item.label}
             </NavLink>
           ))}
+          {renderMoreCollections(true)}
         </nav>
       )}
 

@@ -5,7 +5,7 @@ import Container from '../components/ui/Container'
 import { useProductStore } from '../store/productStore'
 import {
   formatPrice,
-  categoryLabels,
+  getCategoryLabel,
   getImageUrl,
 } from '../utils/formatters'
 
@@ -34,7 +34,7 @@ export default function ProductDetailsPage() {
     <section className="section-spacing">
       <Container>
         <Link
-          to={`/collections/${product.category}`}
+          to={`/collections/${encodeURIComponent(product.category)}`}
           className="mb-8 inline-flex items-center gap-3 text-sm text-muted"
         >
           <ArrowLeft size={16} />
@@ -46,13 +46,13 @@ export default function ProductDetailsPage() {
             <img
               src={getImageUrl(product.image)}
               alt={product.name}
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] w-full object-contain bg-neutral-100"
             />
           </div>
 
           <div className="flex flex-col justify-center">
             <p className="eyebrow mb-4">
-              {categoryLabels[product.category]}
+              {getCategoryLabel(product.category)}
             </p>
 
             <h1 className="text-5xl md:text-7xl">

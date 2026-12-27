@@ -1,0 +1,177 @@
+]633;E;echo "===== PROJECT STRUCTURE =====";db8d28b6-a9cb-4d57-b554-cd94fa9467e9]633;C===== PROJECT STRUCTURE =====
+src/App.css
+src/App.tsx
+src/assets/hero.png
+src/assets/react.svg
+src/assets/vite.svg
+src/components/common/Footer.tsx
+src/components/common/.gitkeep
+src/components/common/Header.tsx
+src/components/common/Logo.tsx
+src/components/common/ScrollToTop.tsx
+src/components/common/ShoppingCounters.tsx
+src/components/product/.gitkeep
+src/components/product/ProductActions.tsx
+src/components/product/ProductCard.tsx
+src/components/ui/Button.tsx
+src/components/ui/Container.tsx
+src/components/ui/.gitkeep
+src/components/ui/SectionHeading.tsx
+src/data/.gitkeep
+src/data/products.ts
+src/features/admin/.gitkeep
+src/features/cart/.gitkeep
+src/features/catalog/.gitkeep
+src/features/wishlist/.gitkeep
+src/hooks/.gitkeep
+src/index.css
+src/layouts/.gitkeep
+src/layouts/StorefrontLayout.tsx
+src/main.tsx
+src/pages/AboutPage.tsx
+src/pages/admin/AdminPage.tsx
+src/pages/admin/.gitkeep
+src/pages/CartPage.tsx
+src/pages/CatalogPage.tsx
+src/pages/HomePage.tsx
+src/pages/ProductDetailsPage.tsx
+src/pages/WishlistPage.tsx
+src/services/.gitkeep
+src/store/.gitkeep
+src/store/productStore.ts
+src/store/shoppingStore.ts
+src/styles/.gitkeep
+src/styles/tokens.css
+src/types/.gitkeep
+src/types/product.ts
+src/utils/formatters.ts
+src/utils/.gitkeep
+===== CATEGORY CODE =====
+src/data/products.ts:7:    category: 'living',
+src/data/products.ts:22:    category: 'living',
+src/data/products.ts:25:      'A sculptural armchair with soft curves and textured upholstery, designed for relaxed everyday living.',
+src/data/products.ts:37:    category: 'living',
+src/data/products.ts:52:  "category": "living",
+src/data/products.ts:66:  "category": "bedroom",
+src/data/products.ts:80:  "category": "bedroom",
+src/data/products.ts:94:  "category": "bedroom",
+src/data/products.ts:108:  "category": "bedroom",
+src/data/products.ts:120:  "id": "milan-dining-table",
+src/data/products.ts:121:  "name": "Milan Dining Table",
+src/data/products.ts:122:  "category": "dining",
+src/data/products.ts:124:  "description": "A statement dining table designed for memorable gatherings.",
+src/data/products.ts:127:  "image": "products/dining-table.webp",
+src/data/products.ts:134:  "id": "aria-dining-chair",
+src/data/products.ts:135:  "name": "Aria Dining Chair",
+src/data/products.ts:136:  "category": "dining",
+src/data/products.ts:138:  "description": "A beautifully proportioned dining chair with comfortable upholstery.",
+src/data/products.ts:141:  "image": "products/dining-chair.webp",
+src/data/products.ts:150:  "category": "dining",
+src/data/products.ts:162:  "id": "siena-dining-bench",
+src/data/products.ts:163:  "name": "Siena Dining Bench",
+src/data/products.ts:164:  "category": "dining",
+src/data/products.ts:169:  "image": "products/dining-bench.webp",
+src/App.tsx:20:      <p className="eyebrow mb-5">Lingora Furniture & Living</p>
+src/pages/AboutPage.tsx:11:          Timeless Craft. Inspired Living.
+src/pages/AboutPage.tsx:15:          materials, thoughtful craftsmanship and contemporary living.
+src/pages/AboutPage.tsx:34:            and understated elegance. From inviting living rooms to restful
+src/pages/AboutPage.tsx:35:            bedrooms and memorable dining spaces, each collection expresses
+src/pages/AboutPage.tsx:36:            a considered approach to interior living.
+src/pages/AboutPage.tsx:48:          { icon: Heart, title: 'Inspired Living', description: 'Spaces designed around comfort, character and everyday moments.' },
+src/pages/HomePage.tsx:12:    name: 'Living Room',
+src/pages/HomePage.tsx:13:    slug: 'living',
+src/pages/HomePage.tsx:14:    image: 'collections/living.webp',
+src/pages/HomePage.tsx:17:    name: 'Bedroom',
+src/pages/HomePage.tsx:18:    slug: 'bedroom',
+src/pages/HomePage.tsx:19:    image: 'collections/bedroom.webp',
+src/pages/HomePage.tsx:22:    name: 'Dining Room',
+src/pages/HomePage.tsx:23:    slug: 'dining',
+src/pages/HomePage.tsx:24:    image: 'collections/dining.webp',
+src/pages/HomePage.tsx:38:          alt="Elegant living room with cream furniture and walnut accents"
+src/pages/HomePage.tsx:48:              The art of fine living
+src/pages/HomePage.tsx:165:              celebrates comfort, individuality and timeless living.
+src/pages/CatalogPage.tsx:8:import type { ProductCategory } from '../types/product'
+src/pages/CatalogPage.tsx:10:const categories = [
+src/pages/CatalogPage.tsx:12:  { label: 'Living Room', slug: 'living' },
+src/pages/CatalogPage.tsx:13:  { label: 'Bedroom', slug: 'bedroom' },
+src/pages/CatalogPage.tsx:14:  { label: 'Dining Room', slug: 'dining' },
+src/pages/CatalogPage.tsx:46:    ? categoryLabels[category as ProductCategory] ?? 'Collection'
+src/pages/CatalogPage.tsx:57:            beautiful spaces and inspired everyday living.
+src/pages/CatalogPage.tsx:65:            aria-label="Furniture categories"
+src/pages/CatalogPage.tsx:68:            {categories.map((item) => (
+src/pages/admin/AdminPage.tsx:7:import type { Product, ProductCategory } from '../../types/product'
+src/pages/admin/AdminPage.tsx:11:  category: 'living' as ProductCategory,
+src/pages/admin/AdminPage.tsx:38:const [categories, setCategories] = useState<string[]>(() => {
+src/pages/admin/AdminPage.tsx:39:  const saved = localStorage.getItem('lingora-categories')
+src/pages/admin/AdminPage.tsx:43:    : ['living', 'bedroom', 'dining']
+src/pages/admin/AdminPage.tsx:54:  if (categories.includes(category)) {
+src/pages/admin/AdminPage.tsx:59:  const updatedCategories = [...categories, category]
+src/pages/admin/AdminPage.tsx:61:  setCategories(updatedCategories)
+src/pages/admin/AdminPage.tsx:64:    'lingora-categories',
+src/pages/admin/AdminPage.tsx:65:    JSON.stringify(updatedCategories)
+src/pages/admin/AdminPage.tsx:304:    {categories.map((category) => (
+src/pages/admin/AdminPage.tsx:306:        {category === 'living'
+src/pages/admin/AdminPage.tsx:307:          ? 'Living Room'
+src/pages/admin/AdminPage.tsx:308:          : category === 'dining'
+src/pages/admin/AdminPage.tsx:309:          ? 'Dining Room'
+src/components/common/Logo.tsx:11:      aria-label="Lingora Furniture and Living"
+src/components/common/Logo.tsx:33:        Furniture &amp; Living
+src/components/common/Header.tsx:7:  { label: 'Living', to: '/collections/living' },
+src/components/common/Header.tsx:8:  { label: 'Bedroom', to: '/collections/bedroom' },
+src/components/common/Header.tsx:9:  { label: 'Dining', to: '/collections/dining' },
+src/components/common/Header.tsx:19:        TIMELESS CRAFT. INSPIRED LIVING.
+src/components/common/Footer.tsx:5:  { name: 'Living Room', path: '/collections/living' },
+src/components/common/Footer.tsx:6:  { name: 'Bedroom', path: '/collections/bedroom' },
+src/components/common/Footer.tsx:7:  { name: 'Dining Room', path: '/collections/dining' },
+src/components/common/Footer.tsx:29:              Timeless Craft. Inspired Living.
+src/components/common/Footer.tsx:65:              details for contemporary living.
+src/types/product.ts:1:export type ProductCategory = string
+src/types/product.ts:5:  category: ProductCategory
+src/utils/formatters.ts:1:import type { ProductCategory } from '../types/product'
+src/utils/formatters.ts:7:export const categoryLabels: Record<ProductCategory, string> = {
+src/utils/formatters.ts:8:  living: 'Living Room',
+src/utils/formatters.ts:9:  bedroom: 'Bedroom',
+src/utils/formatters.ts:10:  dining: 'Dining Room',
+===== PACKAGE CONFIGURATION =====
+{
+  "name": "lingora",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@hookform/resolvers": "^7.0.24",
+    "@tailwindcss/vite": "^4.3.5",
+    "idb": "^8.0.4",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.3"
+  }
+}

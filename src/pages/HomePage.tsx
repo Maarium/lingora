@@ -1,3 +1,5 @@
+import { getImageUrl } from '../utils/formatters'
+import { useCategories, getCategoryLabel } from '../hooks/useCategories'
 import ProductCard from '../components/product/ProductCard'
 import { useProductStore } from '../store/productStore'
 import { Link } from 'react-router-dom'
@@ -7,29 +9,28 @@ import SectionHeading from '../components/ui/SectionHeading'
 
 const imageBase = `${import.meta.env.BASE_URL}images/`
 
-const collections = [
-  {
-    name: 'Living Room',
-    slug: 'living',
-    number: '01',
-    image: 'collections/living.webp',
-  },
-  {
-    name: 'Bedroom',
-    slug: 'bedroom',
-    number: '02',
-    image: 'collections/bedroom.webp',
-  },
-  {
-    name: 'Dining Room',
-    slug: 'dining',
-    number: '03',
-    image: 'collections/dining.webp',
-  },
-]
-
 export default function HomePage() {
+  const dynamicCategories = useCategories()
   const products = useProductStore((state) => state.products)
+
+  const collections = dynamicCategories.map(category => {
+    const categoryProduct = products.find(
+      product => product.category === category && product.image
+    )
+
+    const isDefault = ['living', 'bedroom', 'dining'].includes(category)
+
+    return {
+      name: getCategoryLabel(category),
+      slug: category,
+      image: isDefault
+        ? getImageUrl('collections/' + category + '.webp')
+        : categoryProduct
+          ? getImageUrl(categoryProduct.image)
+          : '',
+    }
+  })
+
   const featuredProducts = products.filter((product) => product.featured)
 
   return (
@@ -84,20 +85,27 @@ export default function HomePage() {
             {collections.map((collection) => (
               <Link
                 key={collection.slug}
-                to={`/collections/${collection.slug}`}
+                to={`/collections/${encodeURIComponent(collection.slug)}`}
                 className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-walnut p-8 text-white"
               >
-                <img
-                  src={`${imageBase}${collection.image}`}
-                  alt={`${collection.name} furniture collection`}
-                  loading="lazy"
-                  className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+                {collection.image ? (
+                  <img
+                    src={collection.image}
+                    alt={`${collection.name} furniture collection`}
+                    loading="lazy"
+                    className="absolute inset-0 -z-20 h-full w-full object-contain"
+                  />
+                ) : (
+                  <div className="absolute inset-0 -z-20 flex items-center justify-center bg-sand">
+                    <span className="text-sm uppercase tracking-widest text-walnut">
+                      Coming Soon
+                    </span>
+                  </div>
+                )}
 
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/15 to-black/20" />
 
                 <span className="absolute left-8 top-8 text-xs tracking-widest">
-                  {collection.number}
                 </span>
 
                 <h3 className="text-4xl lg:text-5xl">
@@ -151,7 +159,7 @@ export default function HomePage() {
             src={`${imageBase}brand/craftsmanship.webp`}
             alt="Illustration of an artisan finishing walnut furniture"
             loading="lazy"
-            className="h-full min-h-[350px] w-full object-cover"
+            className="h-full min-h-[350px] w-full object-contain"
           />
 
           <div className="flex flex-col items-start justify-center px-8 py-16 md:px-16 lg:py-24">

@@ -1,20 +1,21 @@
+import { useCategories, getCategoryLabel } from '../hooks/useCategories'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import Container from '../components/ui/Container'
 import ProductCard from '../components/product/ProductCard'
 import { useProductStore } from '../store/productStore'
-import { categoryLabels } from '../utils/formatters'
-import type { ProductCategory } from '../types/product'
-
-const categories = [
-  { label: 'All Furniture', slug: '' },
-  { label: 'Living Room', slug: 'living' },
-  { label: 'Bedroom', slug: 'bedroom' },
-  { label: 'Dining Room', slug: 'dining' },
-]
 
 export default function CatalogPage() {
+  const dynamicCategories = useCategories()
+  const categories = [
+    { label: 'All Furniture', slug: '' },
+    ...dynamicCategories.map(category => ({
+      label: getCategoryLabel(category),
+      slug: category
+    }))
+  ]
+
   const { category } = useParams()
   const products = useProductStore((state) => state.products)
 
@@ -31,7 +32,7 @@ export default function CatalogPage() {
         product.name,
         product.description,
         product.material,
-        categoryLabels[product.category],
+        getCategoryLabel(product.category),
       ].some((value) => value.toLowerCase().includes(query))
     })
     .filter((product) => !inStockOnly || product.inStock)
@@ -43,7 +44,7 @@ export default function CatalogPage() {
     })
 
   const title = category
-    ? categoryLabels[category as ProductCategory] ?? 'Collection'
+    ? getCategoryLabel(category)
     : 'All Furniture'
 
   return (
@@ -69,7 +70,7 @@ export default function CatalogPage() {
               <Link
                 key={item.slug}
                 to={item.slug
-                  ? `/collections/${item.slug}`
+                  ? `/collections/${encodeURIComponent(item.slug)}`
                   : '/collections'}
                 className={`border px-5 py-3 text-xs uppercase tracking-widest transition-colors ${
                   (category ?? '') === item.slug

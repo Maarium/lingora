@@ -35,6 +35,47 @@ export default function AdminPage() {
   const [search, setSearch] = useState('')
   const [uploading, setUploading] = useState(false)
 
+const [categories, setCategories] = useState<string[]>(() => {
+  const saved = localStorage.getItem('lingora-categories')
+
+  return saved
+    ? JSON.parse(saved)
+    : ['living', 'bedroom', 'dining']
+})
+
+const [newCategory, setNewCategory] = useState('')
+const [showCategoryInput, setShowCategoryInput] = useState(false)
+
+function addCategory() {
+  const category = newCategory.trim().toLowerCase()
+
+  if (!category) return
+
+  if (categories.includes(category)) {
+    setError('Category already exists.')
+    return
+  }
+
+  const updatedCategories = [...categories, category]
+
+  setCategories(updatedCategories)
+
+  localStorage.setItem(
+    'lingora-categories',
+    JSON.stringify(updatedCategories)
+  )
+  window.dispatchEvent(new Event('categories-updated'))
+
+  setForm((previous) => ({
+    ...previous,
+    category: category,
+  }))
+
+  setNewCategory('')
+  setShowCategoryInput(false)
+  setError('')
+}
+
   function login(event: FormEvent) {
     event.preventDefault()
     if (password === 'lingora2026') {
@@ -53,14 +94,20 @@ export default function AdminPage() {
   }
 
   function createProduct() {
-    setEditing(null)
-    setForm({ ...emptyForm })
-    setError('')
-    setNotice('')
-    setFormOpen(true)
-  }
+  setEditing(null)
+  setForm({ ...emptyForm })
+  setError('')
+  setNotice('')
+  setShowCategoryInput(false)
+  setNewCategory('')
+  setFormOpen(true)
+}
 
   function editProduct(product: Product) {
+
+    setShowCategoryInput(false)
+setNewCategory('')
+
     setEditing(product.id)
     setForm({
       name: product.name,
@@ -109,8 +156,8 @@ export default function AdminPage() {
   function saveProduct(event: FormEvent) {
     event.preventDefault()
     setError('')
-    if (!form.name.trim() || !form.description.trim() || !form.image.trim() || !Number.isFinite(form.price) || form.price <= 0) {
-      setError('Name, description, image and a positive price are required.')
+    if (!form.name.trim() || !form.image.trim() || !Number.isFinite(form.price) || form.price <= 0) {
+      setError('Name, Image and a positive price are required.')
       return
     }
 
@@ -237,16 +284,72 @@ export default function AdminPage() {
               <label className="space-y-2 text-sm">Product name
                 <input required className={inputClass} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               </label>
-              <label className="space-y-2 text-sm">Category
-                <select className={inputClass} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value as ProductCategory })}>
-                  <option value="living">Living Room</option>
-                  <option value="bedroom">Bedroom</option>
-                  <option value="dining">Dining Room</option>
-                </select>
-              </label>
+             <div className="space-y-2 text-sm">
+  <label>Category</label>
+
+  <select
+    className={`${inputClass} capitalize`}
+    value={showCategoryInput ? '__new__' : form.category}
+    onChange={(e) => {
+      if (e.target.value === '__new__') {
+        setShowCategoryInput(true)
+      } else {
+        setShowCategoryInput(false)
+        setForm({
+          ...form,
+          category: e.target.value,
+        })
+      }
+    }}
+  >
+    {categories.map((category) => (
+      <option key={category} value={category}>
+        {category === 'living'
+          ? 'Living Room'
+          : category === 'dining'
+          ? 'Dining Room'
+          : category}
+      </option>
+    ))}
+
+    <option value="__new__">
+      + Add New Category
+    </option>
+  </select>
+
+  {showCategoryInput && (
+    <div className="flex gap-2">
+      <input
+        type="text"
+        placeholder="Enter new category"
+        className={inputClass}
+        value={newCategory}
+        onChange={(e) => setNewCategory(e.target.value)}
+      />
+
+      <button
+        type="button"
+        className={buttonClass}
+        onClick={addCategory}
+      >
+        Add
+      </button>
+    </div>
+  )}
+</div>
+
               <label className="space-y-2 text-sm">Price (PKR)
-                <input required type="number" min="1" step="1" className={inputClass} value={form.price} onChange={(e) => setForm({ ...form, price: Number(e.target.value) })} />
-              </label>
+<input
+  required
+  type="number"
+  min="1"
+  step="1"
+  className={`${inputClass} [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none`}
+  value={form.price || ''}
+  onChange={(e) =>
+    setForm({ ...form, price: Number(e.target.value) })
+  }
+/>              </label>
               <label className="space-y-2 text-sm">Material
                 <input className={inputClass} value={form.material} onChange={(e) => setForm({ ...form, material: e.target.value })} />
               </label>
@@ -260,9 +363,9 @@ export default function AdminPage() {
                 }} />
               </label>
               <label className="space-y-2 text-sm md:col-span-2">Description
-                <textarea required rows={4} className={inputClass} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+                <textarea rows={4} className={inputClass} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
               </label>
-              {form.image && <img src={getImageUrl(form.image)} alt="Product preview" className="h-40 w-32 object-cover" />}
+              {form.image && <img src={getImageUrl(form.image)} alt="Product preview" className="h-40 w-full object-contain bg-white" />}
               <div className="flex flex-wrap items-center gap-6">
                 <label className="flex items-center gap-2 text-sm">
                   <input type="checkbox" checked={form.inStock} onChange={(e) => setForm({ ...form, inStock: e.target.checked })} /> In stock
@@ -296,7 +399,7 @@ export default function AdminPage() {
                 <tr key={product.id} className="border-b border-line">
                   <td className="p-4">
                     <div className="flex items-center gap-4">
-                      <img src={getImageUrl(product.image)} alt={product.name} className="h-16 w-14 object-cover" />
+                      <img src={getImageUrl(product.image)} alt={product.name} className="h-16 w-full object-contain" />
                       <div>
                         <strong>{product.name}</strong>
                         {product.featured && <p className="text-xs text-walnut">Featured</p>}

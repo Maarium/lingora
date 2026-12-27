@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Product } from '../../types/product'
 import {
   formatPrice,
-  categoryLabels,
+  getCategoryLabel,
   getImageUrl,
 } from '../../utils/formatters'
 
@@ -23,7 +23,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           src={getImageUrl(product.image)}
           alt={product.name}
           loading="lazy"
-          className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="aspect-[4/5] w-full object-contain transition-transform duration-700 "
         />
 
         {!product.inStock && (
@@ -35,7 +35,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       <div className="py-5">
         <p className="text-xs uppercase tracking-widest text-muted">
-          {categoryLabels[product.category]}
+          {getCategoryLabel(product.category)}
         </p>
 
         <Link to={`/products/${product.id}`}>

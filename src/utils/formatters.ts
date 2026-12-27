@@ -24,3 +24,5 @@ export function getImageUrl(path: string): string {
 
   return `${import.meta.env.BASE_URL}images/${cleanPath}`
 }
+
+export { getCategoryLabel } from '../hooks/useCategories'

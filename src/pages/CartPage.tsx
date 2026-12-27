@@ -39,7 +39,7 @@ export default function CartPage() {
                 <article key={item.productId} className="grid grid-cols-[80px_minmax(0,1fr)] items-start gap-3 border-b border-line py-5 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
                   {product && (
                     <Link to={`/products/${product.id}`}>
-                      <img src={getImageUrl(product.image)} alt={product.name} className="h-28 w-20 rounded-sm object-cover sm:w-24" />
+                      <img src={getImageUrl(product.image)} alt={product.name} className="h-28 w-20 rounded-sm object-contain sm:w-24" />
                     </Link>
                   )}
                   <div className="min-w-0 flex-1">

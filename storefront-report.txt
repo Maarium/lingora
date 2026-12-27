@@ -1,0 +1,832 @@
+
+========== src/components/common/Header.tsx ==========
+import { useCategories, getCategoryLabel } from '../../hooks/useCategories'
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { Menu, X, Heart, ShoppingBag, Search } from 'lucide-react'
+
+export default function Header() {
+  const dynamicCategories = useCategories()
+  const navigation = [
+    { label: 'Home', to: '/' },
+    ...dynamicCategories.map(category => ({
+      label: getCategoryLabel(category),
+      to: '/collections/' + encodeURIComponent(category)
+    })),
+    { label: 'About', to: '/about' }
+  ]
+
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  return (
+    <header className="sticky top-0 z-50 bg-cream">
+      <div className="bg-walnut px-4 py-2 text-center text-[10px] tracking-[0.18em] text-ivory">
+        TIMELESS CRAFT. INSPIRED LIVING.
+      </div>
+
+      <div className="page-container flex h-24 items-center justify-between">
+        <button
+          className="p-2 lg:hidden"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+
+        <Link
+          to="/"
+          className="font-display text-3xl font-semibold tracking-[0.15em] text-walnut md:text-4xl"
+          onClick={() => setMenuOpen(false)}
+        >
+          LINGORA
+        </Link>
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+          {navigation.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) =>
+                `text-xs font-semibold uppercase tracking-widest transition-colors ${
+                  isActive ? 'text-walnut underline underline-offset-8' : 'text-muted hover:text-walnut'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-4 text-walnut">
+          <Link to="/search" aria-label="Search" className="hidden sm:block">
+            <Search size={21} strokeWidth={1.5} />
+          </Link>
+
+          <Link to="/wishlist" aria-label="Wishlist" className="hidden sm:block">
+            <Heart size={21} strokeWidth={1.5} />
+          </Link>
+
+          <Link to="/cart" aria-label="Shopping bag">
+            <ShoppingBag size={21} strokeWidth={1.5} />
+          </Link>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className="border-t border-line bg-cream px-6 py-6 lg:hidden"
+        >
+          {[...navigation,
+            { label: 'Search', to: '/search' },
+            { label: 'Wishlist', to: '/wishlist' },
+          ].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              onClick={() => setMenuOpen(false)}
+              className="block border-b border-line py-4 text-sm uppercase tracking-widest text-walnut"
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+      )}
+
+      <div className="border-b border-line" />
+    </header>
+  )
+}
+
+========== src/pages/HomePage.tsx ==========
+import { useCategories, getCategoryLabel } from '../hooks/useCategories'
+import ProductCard from '../components/product/ProductCard'
+import { useProductStore } from '../store/productStore'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import Container from '../components/ui/Container'
+import SectionHeading from '../components/ui/SectionHeading'
+
+const imageBase = `${import.meta.env.BASE_URL}images/`
+
+export default function HomePage() {
+  const dynamicCategories = useCategories()
+  const collections = [
+    ...dynamicCategories.map(category => ({
+      name: getCategoryLabel(category),
+      slug: category,
+      image: ['living', 'bedroom', 'dining'].includes(category)
+        ? 'collections/' + category + '.webp'
+        : 'collections/living.webp'
+    }))
+  ]
+
+  const products = useProductStore((state) => state.products)
+  const featuredProducts = products.filter((product) => product.featured)
+
+  return (
+    <>
+      {/* Hero Banner */}
+      <section className="relative isolate flex min-h-[78vh] items-center overflow-hidden bg-walnut text-ivory">
+        <img
+          src={`${imageBase}banners/hero.webp`}
+          alt="Elegant living room with cream furniture and walnut accents"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          fetchPriority="high"
+        />
+
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-black/80 via-black/60 to-black/40 md:via-black/45 md:to-black/10" />
+
+        <Container className="py-24">
+          <div className="max-w-3xl animate-fade-in">
+            <p className="mb-6 text-xs uppercase tracking-[0.3em] text-sand">
+              The art of fine living
+            </p>
+
+            <h1 className="text-5xl sm:text-6xl lg:text-8xl">
+              Spaces worth coming home to.
+            </h1>
+
+            <p className="mt-6 max-w-lg text-sm leading-8 text-ivory md:text-base">
+              Discover thoughtfully designed furniture that brings
+              warmth, character and timeless elegance into your home.
+            </p>
+
+            <Link
+              to="/collections"
+              className="mt-10 inline-flex items-center gap-4 bg-ivory px-8 py-4 text-xs font-semibold uppercase tracking-widest text-walnut transition-colors hover:bg-sand"
+            >
+              Explore Collections
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Room Collections */}
+      <section className="section-spacing">
+        <Container>
+          <SectionHeading
+            eyebrow="Curated for your home"
+            title="Explore our collections"
+            description="Distinctive furniture for every space and every moment."
+          />
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {collections.map((collection) => (
+              <Link
+                key={collection.slug}
+                to={`/collections/${collection.slug}`}
+                className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-walnut p-8 text-white"
+              >
+                <img
+                  src={`${imageBase}${collection.image}`}
+                  alt={`${collection.name} furniture collection`}
+                  loading="lazy"
+                  className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/15 to-black/20" />
+
+                <span className="absolute left-8 top-8 text-xs tracking-widest">
+                </span>
+
+                <h3 className="text-4xl lg:text-5xl">
+                  {collection.name}
+                </h3>
+
+                <span className="mt-4 flex items-center gap-3 text-xs uppercase tracking-widest">
+                  Explore collection
+                  <ArrowRight
+                    size={18}
+                    className="transition-transform group-hover:translate-x-2"
+                  />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Featured Products */}
+      <section className="section-spacing border-t border-line bg-ivory">
+        <Container>
+          <SectionHeading
+            eyebrow="The Lingora selection"
+            title="Designed to be loved"
+            description="Discover signature pieces that bring comfort and character to your home."
+          />
+
+          <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              to="/collections"
+              className="inline-flex items-center gap-3 border border-walnut px-8 py-4 text-xs font-semibold uppercase tracking-widest text-walnut transition-colors hover:bg-walnut hover:text-ivory"
+            >
+              View All Furniture
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Brand Philosophy */}
+      <section className="bg-walnut text-ivory">
+        <div className="grid lg:grid-cols-2">
+          <img
+            src={`${imageBase}brand/craftsmanship.webp`}
+            alt="Illustration of an artisan finishing walnut furniture"
+            loading="lazy"
+            className="h-full min-h-[350px] w-full object-contain"
+          />
+
+          <div className="flex flex-col items-start justify-center px-8 py-16 md:px-16 lg:py-24">
+            <p className="mb-5 text-xs uppercase tracking-[0.25em] text-sand">
+              The Lingora philosophy
+            </p>
+
+            <h2 className="text-5xl md:text-7xl">
+              Crafted with intention.
+            </h2>
+
+            <p className="mt-6 max-w-xl text-sm leading-8 text-sand md:text-base">
+              Inspired by the beauty of natural materials and
+              thoughtful craftsmanship, our design philosophy
+              celebrates comfort, individuality and timeless living.
+            </p>
+
+            <Link
+              to="/about"
+              className="mt-8 inline-flex items-center gap-3 border-b border-sand pb-2 text-xs font-semibold uppercase tracking-widest"
+            >
+              Discover our story
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+========== src/pages/CatalogPage.tsx ==========
+import { useCategories, getCategoryLabel } from '../hooks/useCategories'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { Search, SlidersHorizontal } from 'lucide-react'
+import Container from '../components/ui/Container'
+import ProductCard from '../components/product/ProductCard'
+import { useProductStore } from '../store/productStore'
+import { categoryLabels } from '../utils/formatters'
+
+export default function CatalogPage() {
+  const dynamicCategories = useCategories()
+  const categories = [
+    { label: 'All Furniture', slug: '' },
+    ...dynamicCategories.map(category => ({
+      label: getCategoryLabel(category),
+      slug: category
+    }))
+  ]
+
+  const { category } = useParams()
+  const products = useProductStore((state) => state.products)
+
+  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState('featured')
+  const [inStockOnly, setInStockOnly] = useState(false)
+
+  const filteredProducts = products
+    .filter((product) => !category || product.category === category)
+    .filter((product) => {
+      const query = search.trim().toLowerCase()
+
+      return [
+        product.name,
+        product.description,
+        product.material,
+        categoryLabels[product.category],
+      ].some((value) => value.toLowerCase().includes(query))
+    })
+    .filter((product) => !inStockOnly || product.inStock)
+    .sort((a, b) => {
+      if (sort === 'price-low') return a.price - b.price
+      if (sort === 'price-high') return b.price - a.price
+      if (sort === 'name') return a.name.localeCompare(b.name)
+      return Number(b.featured) - Number(a.featured)
+    })
+
+  const title = category
+    ? getCategoryLabel(category)
+    : 'All Furniture'
+
+  return (
+    <>
+      <section className="bg-ivory py-20 text-center">
+        <Container>
+          <p className="eyebrow mb-5">The Lingora Collection</p>
+          <h1 className="text-5xl md:text-7xl">{title}</h1>
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted">
+            Discover thoughtfully designed furniture for
+            beautiful spaces and inspired everyday living.
+          </p>
+        </Container>
+      </section>
+
+      <section className="section-spacing">
+        <Container>
+          <nav
+            aria-label="Furniture categories"
+            className="mb-10 flex flex-wrap gap-3"
+          >
+            {categories.map((item) => (
+              <Link
+                key={item.slug}
+                to={item.slug
+                  ? `/collections/${item.slug}`
+                  : '/collections'}
+                className={`border px-5 py-3 text-xs uppercase tracking-widest transition-colors ${
+                  (category ?? '') === item.slug
+                    ? 'border-walnut bg-walnut text-ivory'
+                    : 'border-line text-walnut hover:border-walnut'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mb-8 grid gap-4 border-y border-line py-6 md:grid-cols-3">
+            <div className="flex items-center gap-3 border border-line px-4">
+              <Search size={18} />
+              <input
+                type="search"
+                aria-label="Search furniture"
+                placeholder="Search furniture..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                className="w-full bg-transparent py-3 text-sm outline-none"
+              />
+            </div>
+
+            <div className="flex items-center gap-3 border border-line px-4">
+              <SlidersHorizontal size={18} />
+              <select
+                aria-label="Sort products"
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+                className="w-full bg-transparent py-3 text-sm"
+              >
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </div>
+
+            <label className="flex items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={inStockOnly}
+                onChange={(event) => setInStockOnly(event.target.checked)}
+                className="accent-walnut"
+              />
+              In-stock products only
+            </label>
+          </div>
+
+          <p aria-live="polite" className="mb-8 text-sm text-muted">
+            {filteredProducts.length} products found
+          </p>
+
+          {filteredProducts.length > 0 ? (
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <div className="bg-ivory px-6 py-20 text-center">
+              <h2 className="text-4xl">No products found</h2>
+
+              <p className="mt-4 text-sm text-muted">
+                Explore another collection or adjust your filters.
+              </p>
+
+              <button
+                onClick={() => {
+                  setSearch('')
+                  setSort('featured')
+                  setInStockOnly(false)
+                }}
+                className="mt-6 border border-walnut px-6 py-3 text-sm"
+              >
+                Reset filters
+              </button>
+
+              <Link
+                to="/collections"
+                className="mt-5 block text-sm underline"
+              >
+                View all furniture
+              </Link>
+            </div>
+          )}
+        </Container>
+      </section>
+    </>
+  )
+}
+
+========== src/components/product/ProductCard.tsx ==========
+import ProductActions from './ProductActions'
+import { Link } from 'react-router-dom'
+import type { Product } from '../../types/product'
+import {
+  formatPrice,
+  categoryLabels,
+  getImageUrl,
+} from '../../utils/formatters'
+
+interface ProductCardProps {
+  product: Product
+}
+
+export default function ProductCard({ product }: ProductCardProps) {
+  return (
+    <article className="group">
+      <div>
+<Link
+        to={`/products/${product.id}`}
+        className="relative block overflow-hidden bg-sand"
+      >
+        <img
+          src={getImageUrl(product.image)}
+          alt={product.name}
+          loading="lazy"
+          className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+
+        {!product.inStock && (
+          <span className="absolute left-4 top-4 bg-charcoal px-3 py-2 text-xs text-white">
+            Out of stock
+          </span>
+        )}
+      </Link>
+
+      <div className="py-5">
+        <p className="text-xs uppercase tracking-widest text-muted">
+          {categoryLabels[product.category]}
+        </p>
+
+        <Link to={`/products/${product.id}`}>
+          <h3 className="mt-2 text-3xl text-walnut">
+            {product.name}
+          </h3>
+        </Link>
+<ProductActions product={product} />
+</div>
+
+        <p className="mt-3 text-sm font-semibold text-walnut">
+          {formatPrice(product.price)}
+        </p>
+      </div>
+    </article>
+  )
+}
+
+========== src/pages/ProductDetailsPage.tsx ==========
+import ProductActions from '../components/product/ProductActions'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
+import Container from '../components/ui/Container'
+import { useProductStore } from '../store/productStore'
+import {
+  formatPrice,
+  categoryLabels,
+  getImageUrl,
+} from '../utils/formatters'
+
+export default function ProductDetailsPage() {
+  const { id } = useParams()
+
+  const product = useProductStore((state) =>
+    state.products.find((item) => item.id === id)
+  )
+
+  if (!product) {
+    return (
+      <Container className="py-24 text-center">
+        <h1 className="text-5xl">Product not found</h1>
+        <Link
+          to="/collections"
+          className="mt-8 inline-block underline"
+        >
+          Browse furniture
+        </Link>
+      </Container>
+    )
+  }
+
+  return (
+    <section className="section-spacing">
+      <Container>
+        <Link
+          to={`/collections/${product.category}`}
+          className="mb-8 inline-flex items-center gap-3 text-sm text-muted"
+        >
+          <ArrowLeft size={16} />
+          Back to collection
+        </Link>
+
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="overflow-hidden bg-sand">
+            <img
+              src={getImageUrl(product.image)}
+              alt={product.name}
+              className="aspect-[4/5] w-full object-contain bg-neutral-100"
+            />
+          </div>
+
+          <div className="flex flex-col justify-center">
+            <p className="eyebrow mb-4">
+              {categoryLabels[product.category]}
+            </p>
+
+            <h1 className="text-5xl md:text-7xl">
+              {product.name}
+            </h1>
+
+            <p className="mt-6 text-2xl font-semibold text-walnut">
+              {formatPrice(product.price)}
+            </p>
+
+            <p className="mt-6 text-sm leading-8 text-muted">
+              {product.description}
+            </p>
+
+            <div className="mt-8 border-y border-line py-6">
+              <dl className="space-y-5 text-sm">
+                <div>
+                  <dt className="font-semibold text-walnut">Material</dt>
+                  <dd className="mt-2 text-muted">{product.material}</dd>
+                </div>
+
+                <div>
+                  <dt className="font-semibold text-walnut">Dimensions</dt>
+                  <dd className="mt-2 text-muted">{product.dimensions}</dd>
+                </div>
+
+                <div>
+                  <dt className="font-semibold text-walnut">Availability</dt>
+                  <dd className={`mt-2 ${
+                    product.inStock ? 'text-green-700' : 'text-red-700'
+                  }`}>
+                    {product.inStock ? 'In stock' : 'Out of stock'}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <p className="mt-6 text-xs leading-6 text-muted">
+              Product specifications and imagery are currently
+              provided for demonstration purposes.
+            </p>
+          </div>
+        </div>
+      <div className="mx-auto mt-6 max-w-lg"><ProductActions product={product} /></div>
+</Container>
+    </section>
+  )
+}
+
+========== src/hooks/useCategories.ts ==========
+
+import { useSyncExternalStore } from 'react'
+
+const KEY = 'lingora-categories'
+const defaults = ['living', 'bedroom', 'dining']
+
+let cachedRaw: string | null | undefined
+let cachedCategories: string[] = defaults
+
+export function getCategories(): string[] {
+  const raw = localStorage.getItem(KEY)
+
+  if (raw === cachedRaw) return cachedCategories
+
+  cachedRaw = raw
+
+  try {
+    const saved = JSON.parse(raw || '[]')
+    cachedCategories = [...new Set<string>([
+      ...defaults,
+      ...(Array.isArray(saved)
+        ? saved.filter((item): item is string => typeof item === 'string')
+        : [])
+    ])]
+  } catch {
+    cachedCategories = defaults
+  }
+
+  return cachedCategories
+}
+
+function subscribe(callback: () => void) {
+  window.addEventListener('storage', callback)
+  window.addEventListener('categories-updated', callback)
+
+  return () => {
+    window.removeEventListener('storage', callback)
+    window.removeEventListener('categories-updated', callback)
+  }
+}
+
+export function useCategories() {
+  return useSyncExternalStore(subscribe, getCategories, getCategories)
+}
+
+export function getCategoryLabel(category: string): string {
+  const labels: Record<string, string> = {
+    living: 'Living Room',
+    bedroom: 'Bedroom',
+    dining: 'Dining Room',
+  }
+
+  return labels[category] || category
+    .replace(/[-_]/g, ' ')
+    .replace(/\b\w/g, char => char.toUpperCase())
+}
+
+========== src/store/productStore.ts ==========
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import type { Product } from '../types/product'
+import { initialProducts } from '../data/products'
+
+interface ProductState {
+  products: Product[]
+  addProduct: (product: Product) => void
+  updateProduct: (
+    id: string,
+    changes: Partial<Omit<Product, 'id' | 'createdAt'>>
+  ) => void
+  deleteProduct: (id: string) => void
+  resetProducts: () => void
+}
+
+export const useProductStore = create<ProductState>()(
+  persist(
+    (set) => ({
+      products: [...initialProducts],
+
+      addProduct: (product) =>
+        set((state) => ({
+          products: [...state.products, product],
+        })),
+
+      updateProduct: (id, changes) =>
+        set((state) => ({
+          products: state.products.map((product) =>
+            product.id === id
+              ? {
+                  ...product,
+                  ...changes,
+                  updatedAt: new Date().toISOString(),
+                }
+              : product
+          ),
+        })),
+
+      deleteProduct: (id) =>
+        set((state) => ({
+          products: state.products.filter(
+            (product) => product.id !== id
+          ),
+        })),
+
+      resetProducts: () =>
+        set({ products: [...initialProducts] }),
+    }),
+    {
+      name: 'lingora-products',
+      version: 3,
+
+      migrate: (persistedState) => {
+        const state = persistedState as Partial<ProductState> | undefined
+
+        return {
+          products: Array.isArray(state?.products)
+            ? state.products
+            : [...initialProducts],
+        }
+      },
+
+      partialize: (state) => ({
+        products: state.products,
+      }),
+    }
+  )
+)
+
+========== src/utils/formatters.ts ==========
+import type { ProductCategory } from '../types/product'
+
+export function formatPrice(price: number): string {
+  return `PKR ${price.toLocaleString('en-PK')}`
+}
+
+export const categoryLabels: Record<ProductCategory, string> = {
+  living: 'Living Room',
+  bedroom: 'Bedroom',
+  dining: 'Dining Room',
+}
+
+export function getImageUrl(path: string): string {
+  if (!path) return `${import.meta.env.BASE_URL}images/products/sofa.webp`
+
+  if (/^(data:image\/|blob:|https?:\/\/)/i.test(path)) {
+    return path
+  }
+
+  const cleanPath = path
+    .replace(/^\/+/, '')
+    .replace(/^public\//, '')
+    .replace(/^images\//, '')
+
+  return `${import.meta.env.BASE_URL}images/${cleanPath}`
+}
+
+========== src/App.tsx ==========
+import ScrollToTop from './components/common/ScrollToTop'
+import AboutPage from './pages/AboutPage'
+import AdminPage from './pages/admin/AdminPage'
+import CartPage from './pages/CartPage'
+import WishlistPage from './pages/WishlistPage'
+import ProductDetailsPage from './pages/ProductDetailsPage'
+import CatalogPage from './pages/CatalogPage'
+import {
+  HashRouter,
+  Routes,
+  Route,
+  Link,
+} from 'react-router-dom'
+import StorefrontLayout from './layouts/StorefrontLayout'
+import HomePage from './pages/HomePage'
+
+function PendingPage({ title }: { title: string }) {
+  return (
+    <section className="page-container py-28 text-center">
+      <p className="eyebrow mb-5">Lingora Furniture & Living</p>
+      <h1 className="text-5xl md:text-7xl">{title}</h1>
+      <p className="mt-6 text-muted">
+        This section is currently under development.
+      </p>
+      <Link
+        to="/"
+        className="mt-8 inline-block border-b border-walnut pb-2 text-sm text-walnut"
+      >
+        Return to homepage
+      </Link>
+    </section>
+  )
+}
+
+function App() {
+  return (
+    <HashRouter>
+<ScrollToTop />
+      <Routes>
+<Route path="/admin" element={<AdminPage />} />
+        <Route element={<StorefrontLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="collections" element={<CatalogPage />} />
+          <Route path="collections/:category" element={<CatalogPage />} />
+          <Route path="products/:id" element={<ProductDetailsPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="search" element={<CatalogPage />} />
+          <Route path="wishlist" element={<WishlistPage />} />
+          <Route path="cart" element={<CartPage />} />
+          <Route path="*" element={<PendingPage title="Page Not Found" />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  )
+}
+
+export default App
+========== IMAGE STYLES ==========
+src/pages/AboutPage.tsx:25:          className="aspect-square w-full object-cover"
+src/pages/CartPage.tsx:42:                      <img src={getImageUrl(product.image)} alt={product.name} className="h-28 w-20 rounded-sm object-cover sm:w-24" />
+src/pages/HomePage.tsx:33:          className="absolute inset-0 -z-20 h-full w-full object-cover"
+src/pages/HomePage.tsx:85:                  className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+src/components/product/ProductCard.tsx:26:          className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-105"
