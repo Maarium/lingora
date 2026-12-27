@@ -3,34 +3,24 @@
 > Timeless Craft. Inspired Living.
 
 A premium, responsive, frontend-only furniture e-commerce application
-developed using React, TypeScript, Tailwind CSS and Zustand.
+built with React, TypeScript, Tailwind CSS and Zustand.
 
 ## Live Demonstration
 
-- Website: https://maarium.github.io/lingora/
-- Repository: https://github.com/Maarium/lingora
-
-## Project Overview
-
-LINGORA combines contemporary luxury design with interactive
-product discovery, shopping functionality and browser-based
-inventory management.
+https://maarium.github.io/lingora/
 
 ## Key Features
 
 ### Storefront
-
 - Premium homepage and dynamic furniture collections.
-- Responsive product cards and optimized WebP images.
+- Responsive product cards with optimized WebP images.
 - Dynamic category creation and removal.
 - Additional categories organized in a More dropdown.
-- Live product search with suggestions.
-- Category filtering, price sorting and stock filtering.
-- Dedicated product details pages.
-- Responsive mobile, tablet and desktop layouts.
+- Live search, category filtering and product sorting.
+- Product details and stock availability.
+- Responsive mobile, tablet and desktop interfaces.
 
-### Cart and Wishlist
-
+### Shopping Cart and Wishlist
 - Add and remove products.
 - Product quantity management.
 - Automatic subtotal calculation.
@@ -39,26 +29,24 @@ inventory management.
 - Demonstration checkout.
 
 ### Admin Dashboard
-
 - Demonstration password authentication.
-- Product creation, reading, updating and deletion.
+- Product CRUD operations.
 - Dynamic category management.
-- Product image upload and WebP compression.
-- Manual price entry without increment/decrement controls.
+- Image uploads and automatic WebP compression.
+- Manual numeric price input without increment/decrement controls.
 - Inventory search and stock management.
 - Featured product management.
 - JSON inventory export.
 - Input validation.
 
 ### SEO and Accessibility
-
 - Dynamic page titles and meta descriptions.
 - Open Graph metadata.
 - Product structured data for demonstration content.
-- Homepage XML sitemap.
-- Semantic HTML and image alternative text.
-- Keyboard accessibility and visible focus indicators.
-- Responsive interface design.
+- Homepage XML sitemap and favicon.
+- Semantic HTML and descriptive image alternative text.
+- Keyboard navigation and visible focus indicators.
+- Responsive design and reduced-motion support.
 
 ## Technology Stack
 
@@ -67,13 +55,13 @@ inventory management.
 | React | User interface |
 | TypeScript | Type safety |
 | Tailwind CSS | Styling |
-| Vite | Development and build |
-| React Router | Client-side routing |
-| Zustand | Global state management |
+| Vite | Build tooling |
+| React Router | Navigation |
+| Zustand | Centralized state management |
 | LocalStorage | Browser-side persistence |
 | Canvas API | Image processing |
 | Lucide React | Icons |
-| Fontsource | Local fonts |
+| Fontsource | Typography |
 | ESLint | Code quality |
 | GitHub Actions | CI/CD |
 | GitHub Pages | Deployment |
@@ -82,16 +70,15 @@ inventory management.
 
     React Components
            |
-    Zustand State Management
+    Zustand Stores
            |
     Persist Middleware
            |
     Browser LocalStorage
 
-The Product Store manages inventory and CRUD operations.
+The Product Store manages inventory and product CRUD operations.
 The Shopping Store manages cart and wishlist functionality.
-
-Categories are automatically derived from active product inventory.
+Categories are generated automatically from active product inventory.
 
 ## Project Structure
 
@@ -120,15 +107,15 @@ Categories are automatically derived from active product inventory.
     npm ci
     npm run dev
 
-Open the URL displayed by Vite.
+Open the local URL displayed by Vite.
 
-## Available Commands
+## Development Commands
 
 | Command | Purpose |
 |---|---|
 | npm run dev | Start development server |
-| npm run build | Build production application |
-| npm run lint | Validate code quality |
+| npm run build | Production build and TypeScript validation |
+| npm run lint | Code quality validation |
 | npm run preview | Preview production build |
 
 ## Design System
@@ -142,38 +129,38 @@ Open the URL displayed by Vite.
 | Champagne Gold | #B49A69 |
 
 Typography:
-- Cormorant Garamond for headings.
-- Manrope for body text and interface elements.
+- Cormorant Garamond.
+- Manrope.
 
 ## Performance Optimization
 
-- WebP image optimization.
-- Lazy loading.
-- Local typography.
+- Optimized WebP images.
+- Lazy loading of product photographs.
+- Locally hosted fonts.
 - Reusable components.
-- Lazy-loaded administration dashboard.
+- Lazy-loaded admin dashboard.
 - Optimized production bundles.
+
+## Deployment
+
+Static hosting through GitHub Pages with GitHub Actions
+for automated build and deployment.
 
 ## Project Limitations
 
 - Frontend-only academic and portfolio project.
-- No server or external database.
+- No backend or external database.
 - No real payment processing.
-- Demonstration authentication only.
-- Data persistence is browser-specific.
+- Demonstration-level authentication.
+- Browser-specific data persistence.
 - Browser storage limits apply.
 - Bundled product images include AI-generated concept assets.
-- Hash-based routing limits independent product page indexing.
-
-## Deployment
-
-The project uses GitHub Pages for static hosting
-and GitHub Actions for automated deployment.
+- Hash-based routing limits independent page indexing.
 
 ## Project Ownership
 
 - Project: LINGORA — Furniture & Living
-- GitHub: https://github.com/Maarium
+- GitHub: https://github.com/Maarium/lingora
 - Year: 2026
 
 ---
