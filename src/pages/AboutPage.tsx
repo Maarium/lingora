@@ -1,22 +1,16 @@
 import { Link } from 'react-router-dom'
 import { Leaf, Gem, Heart } from 'lucide-react'
 import Container from '../components/ui/Container'
+import PageHero from '../components/common/PageHero'
+import { heroImages } from '../utils/heroImages'
 
 export default function AboutPage() {
   return (
-    <Container className="section-spacing">
-      <div className="mx-auto mb-14 max-w-3xl text-center">
-        <p className="eyebrow">The Lingora philosophy</p>
-        <h1 className="my-6 font-display text-5xl md:text-7xl">
-          Timeless Craft. Inspired Living.
-        </h1>
-        <p className="leading-relaxed text-muted">
-          Lingora is a furniture concept inspired by the warmth of natural
-          materials, thoughtful craftsmanship and contemporary living.
-          We believe every space deserves furniture that feels personal,
-          purposeful and enduring.
-        </p>
-      </div>
+    <>
+      <PageHero title="Timeless Craft. Inspired Living." eyebrow="The Lingora philosophy"
+        image={heroImages.craft}
+        description="Inspired by the warmth of natural materials, thoughtful craftsmanship and contemporary living." />
+      <Container className="section-spacing">
 
       <section className="grid items-center gap-10 lg:grid-cols-2">
         <img
@@ -54,6 +48,7 @@ export default function AboutPage() {
           </article>
         ))}
       </section>
-    </Container>
+      </Container>
+    </>
   )
 }

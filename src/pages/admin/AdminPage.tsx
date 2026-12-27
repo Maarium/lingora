@@ -5,10 +5,11 @@ import { Plus, Pencil, Trash2, Package, LogOut, Download } from 'lucide-react'
 import { useProductStore } from '../../store/productStore'
 import { formatPrice, getImageUrl } from '../../utils/formatters'
 import type { Product, ProductCategory } from '../../types/product'
+import { useCategories, getCategoryLabel } from '../../hooks/useCategories'
 
 const emptyForm = {
   name: '',
-  category: 'living' as ProductCategory,
+  category: '' as ProductCategory,
   price: 0,
   description: '',
   material: '',
@@ -23,9 +24,7 @@ const buttonClass = 'inline-flex items-center justify-center gap-2 bg-walnut px-
 
 export default function AdminPage() {
   const { products, addProduct, updateProduct, deleteProduct } = useProductStore()
-  const [authenticated, setAuthenticated] = useState(
-    () => sessionStorage.getItem('lingora-admin') === 'true'
-  )
+  const [authenticated, setAuthenticated] = useState(false)
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -35,51 +34,29 @@ export default function AdminPage() {
   const [search, setSearch] = useState('')
   const [uploading, setUploading] = useState(false)
 
-const [categories, setCategories] = useState<string[]>(() => {
-  const saved = localStorage.getItem('lingora-categories')
+  const inventoryCategories = useCategories()
+  const categories = [...new Set([...inventoryCategories, form.category].filter(Boolean))]
+  const [newCategory, setNewCategory] = useState('')
+  const [showCategoryInput, setShowCategoryInput] = useState(false)
 
-  return saved
-    ? JSON.parse(saved)
-    : ['living', 'bedroom', 'dining']
-})
+  function addCategory() {
+    const category = newCategory.trim().toLowerCase().replace(/\s+/g, ' ')
+    if (!category || category === '__new__' || /[/\\?#]/.test(category)) {
+      setError('Enter a category name without slashes, question marks or hash symbols.')
+      return
+    }
 
-const [newCategory, setNewCategory] = useState('')
-const [showCategoryInput, setShowCategoryInput] = useState(false)
-
-function addCategory() {
-  const category = newCategory.trim().toLowerCase()
-
-  if (!category) return
-
-  if (categories.includes(category)) {
-    setError('Category already exists.')
-    return
+    const existing = inventoryCategories.find(item => item.toLowerCase() === category)
+    setForm(previous => ({ ...previous, category: existing ?? category }))
+    setNewCategory('')
+    setShowCategoryInput(false)
+    setError('')
   }
-
-  const updatedCategories = [...categories, category]
-
-  setCategories(updatedCategories)
-
-  localStorage.setItem(
-    'lingora-categories',
-    JSON.stringify(updatedCategories)
-  )
-  window.dispatchEvent(new Event('categories-updated'))
-
-  setForm((previous) => ({
-    ...previous,
-    category: category,
-  }))
-
-  setNewCategory('')
-  setShowCategoryInput(false)
-  setError('')
-}
 
   function login(event: FormEvent) {
     event.preventDefault()
     if (password === 'lingora2026') {
-      sessionStorage.setItem('lingora-admin', 'true')
+
       setAuthenticated(true)
       setError('')
     } else {
@@ -88,14 +65,14 @@ function addCategory() {
   }
 
   function logout() {
-    sessionStorage.removeItem('lingora-admin')
+
     setAuthenticated(false)
     setPassword('')
   }
 
   function createProduct() {
   setEditing(null)
-  setForm({ ...emptyForm })
+  setForm({ ...emptyForm, category: inventoryCategories[0] ?? '' })
   setError('')
   setNotice('')
   setShowCategoryInput(false)
@@ -156,6 +133,10 @@ setNewCategory('')
   function saveProduct(event: FormEvent) {
     event.preventDefault()
     setError('')
+    if (showCategoryInput || !form.category.trim()) {
+      setError('Choose a category or click Add to confirm a new category.')
+      return
+    }
     if (!form.name.trim() || !form.image.trim() || !Number.isFinite(form.price) || form.price <= 0) {
       setError('Name, Image and a positive price are required.')
       return
@@ -285,9 +266,10 @@ setNewCategory('')
                 <input required className={inputClass} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
               </label>
              <div className="space-y-2 text-sm">
-  <label>Category</label>
+  <label htmlFor="product-category">Category</label>
 
   <select
+    id="product-category"
     className={`${inputClass} capitalize`}
     value={showCategoryInput ? '__new__' : form.category}
     onChange={(e) => {
@@ -302,13 +284,10 @@ setNewCategory('')
       }
     }}
   >
+    {!form.category && <option value="">Choose a category</option>}
     {categories.map((category) => (
       <option key={category} value={category}>
-        {category === 'living'
-          ? 'Living Room'
-          : category === 'dining'
-          ? 'Dining Room'
-          : category}
+        {getCategoryLabel(category)}
       </option>
     ))}
 
@@ -322,6 +301,8 @@ setNewCategory('')
       <input
         type="text"
         placeholder="Enter new category"
+        aria-label="New category name"
+        onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); addCategory() } }}
         className={inputClass}
         value={newCategory}
         onChange={(e) => setNewCategory(e.target.value)}
@@ -399,7 +380,7 @@ setNewCategory('')
                 <tr key={product.id} className="border-b border-line">
                   <td className="p-4">
                     <div className="flex items-center gap-4">
-                      <img src={getImageUrl(product.image)} alt={product.name} className="h-16 w-full object-contain" />
+                      <img src={getImageUrl(product.image)} alt={product.name} className="h-16 w-16 shrink-0 object-contain bg-white" />
                       <div>
                         <strong>{product.name}</strong>
                         {product.featured && <p className="text-xs text-walnut">Featured</p>}

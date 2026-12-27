@@ -42,11 +42,11 @@ export default function ProductDetailsPage() {
         </Link>
 
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div className="overflow-hidden bg-sand">
+          <div className="flex items-center justify-center overflow-hidden bg-ivory">
             <img
               src={getImageUrl(product.image)}
               alt={product.name}
-              className="aspect-[4/5] w-full object-contain bg-neutral-100"
+              className="aspect-[4/5] max-h-[720px] w-full object-contain"
             />
           </div>
 
@@ -90,13 +90,14 @@ export default function ProductDetailsPage() {
               </dl>
             </div>
 
+            <div className="mt-8 max-w-lg"><ProductActions product={product} /></div>
             <p className="mt-6 text-xs leading-6 text-muted">
               Product specifications and imagery are currently
               provided for demonstration purposes.
             </p>
           </div>
         </div>
-      <div className="mx-auto mt-6 max-w-lg"><ProductActions product={product} /></div>
+
 </Container>
     </section>
   )

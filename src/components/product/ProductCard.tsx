@@ -17,13 +17,13 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div>
 <Link
         to={`/products/${product.id}`}
-        className="relative block overflow-hidden bg-sand"
+        className="relative block overflow-hidden bg-ivory"
       >
         <img
           src={getImageUrl(product.image)}
           alt={product.name}
           loading="lazy"
-          className="aspect-[4/5] w-full object-contain transition-transform duration-700 "
+          className="aspect-[4/5] w-full object-contain"
         />
 
         {!product.inStock && (

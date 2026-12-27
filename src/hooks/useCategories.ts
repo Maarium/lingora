@@ -1,46 +1,21 @@
+import { useMemo } from 'react'
+import { useProductStore } from '../store/productStore'
+import type { Product } from '../types/product'
 
-import { useSyncExternalStore } from 'react'
+const preferred = ['living', 'bedroom', 'dining']
 
-const KEY = 'lingora-categories'
-const defaults = ['living', 'bedroom', 'dining']
-
-let cachedRaw: string | null | undefined
-let cachedCategories: string[] = defaults
-
-export function getCategories(): string[] {
-  const raw = localStorage.getItem(KEY)
-
-  if (raw === cachedRaw) return cachedCategories
-
-  cachedRaw = raw
-
-  try {
-    const saved = JSON.parse(raw || '[]')
-    cachedCategories = [...new Set<string>([
-      ...defaults,
-      ...(Array.isArray(saved)
-        ? saved.filter((item): item is string => typeof item === 'string')
-        : [])
-    ])]
-  } catch {
-    cachedCategories = defaults
-  }
-
-  return cachedCategories
-}
-
-function subscribe(callback: () => void) {
-  window.addEventListener('storage', callback)
-  window.addEventListener('categories-updated', callback)
-
-  return () => {
-    window.removeEventListener('storage', callback)
-    window.removeEventListener('categories-updated', callback)
-  }
+export function categoriesFromProducts(products: Product[]): string[] {
+  const active = [...new Set(products.map(product => product.category).filter(Boolean))]
+  return [
+    ...preferred.filter(category => active.includes(category)),
+    ...active.filter(category => !preferred.includes(category))
+      .sort((a, b) => a.localeCompare(b)),
+  ]
 }
 
 export function useCategories() {
-  return useSyncExternalStore(subscribe, getCategories, getCategories)
+  const products = useProductStore(state => state.products)
+  return useMemo(() => categoriesFromProducts(products), [products])
 }
 
 export function getCategoryLabel(category: string): string {
@@ -50,7 +25,7 @@ export function getCategoryLabel(category: string): string {
     dining: 'Dining Room',
   }
 
-  return labels[category] || category
+  return Object.prototype.hasOwnProperty.call(labels, category) ? labels[category] : category
     .replace(/[-_]/g, ' ')
     .replace(/\b\w/g, char => char.toUpperCase())
 }

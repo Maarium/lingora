@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Container from '../components/ui/Container'
 import SectionHeading from '../components/ui/SectionHeading'
+import HeroSlider from '../components/common/HeroSlider'
+import { collectionHero } from '../utils/heroImages'
 
 const imageBase = `${import.meta.env.BASE_URL}images/`
 
@@ -23,8 +25,9 @@ export default function HomePage() {
     return {
       name: getCategoryLabel(category),
       slug: category,
+      lifestyle: isDefault,
       image: isDefault
-        ? getImageUrl('collections/' + category + '.webp')
+        ? getImageUrl(collectionHero(category))
         : categoryProduct
           ? getImageUrl(categoryProduct.image)
           : '',
@@ -35,42 +38,7 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Hero Banner */}
-      <section className="relative isolate flex min-h-[78vh] items-center overflow-hidden bg-walnut text-ivory">
-        <img
-          src={`${imageBase}banners/hero.webp`}
-          alt="Elegant living room with cream furniture and walnut accents"
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
-          fetchPriority="high"
-        />
-
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-black/80 via-black/60 to-black/40 md:via-black/45 md:to-black/10" />
-
-        <Container className="py-24">
-          <div className="max-w-3xl animate-fade-in">
-            <p className="mb-6 text-xs uppercase tracking-[0.3em] text-sand">
-              The art of fine living
-            </p>
-
-            <h1 className="text-5xl sm:text-6xl lg:text-8xl">
-              Spaces worth coming home to.
-            </h1>
-
-            <p className="mt-6 max-w-lg text-sm leading-8 text-ivory md:text-base">
-              Discover thoughtfully designed furniture that brings
-              warmth, character and timeless elegance into your home.
-            </p>
-
-            <Link
-              to="/collections"
-              className="mt-10 inline-flex items-center gap-4 bg-ivory px-8 py-4 text-xs font-semibold uppercase tracking-widest text-walnut transition-colors hover:bg-sand"
-            >
-              Explore Collections
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        </Container>
-      </section>
+      <HeroSlider />
 
       {/* Room Collections */}
       <section className="section-spacing">
@@ -86,39 +54,22 @@ export default function HomePage() {
               <Link
                 key={collection.slug}
                 to={`/collections/${encodeURIComponent(collection.slug)}`}
-                className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-walnut p-8 text-white"
+                className="group block overflow-hidden border border-line bg-cream"
               >
-                {collection.image ? (
-                  <img
-                    src={collection.image}
-                    alt={`${collection.name} furniture collection`}
-                    loading="lazy"
-                    className="absolute inset-0 -z-20 h-full w-full object-contain"
-                  />
-                ) : (
-                  <div className="absolute inset-0 -z-20 flex items-center justify-center bg-sand">
-                    <span className="text-sm uppercase tracking-widest text-walnut">
-                      Coming Soon
-                    </span>
-                  </div>
-                )}
-
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/15 to-black/20" />
-
-                <span className="absolute left-8 top-8 text-xs tracking-widest">
-                </span>
-
-                <h3 className="text-4xl lg:text-5xl">
-                  {collection.name}
-                </h3>
-
-                <span className="mt-4 flex items-center gap-3 text-xs uppercase tracking-widest">
-                  Explore collection
-                  <ArrowRight
-                    size={18}
-                    className="transition-transform group-hover:translate-x-2"
-                  />
-                </span>
+                <div className="aspect-[4/3] overflow-hidden bg-ivory">
+                  {collection.image ? (
+                    <img src={collection.image} alt={collection.name} loading="lazy"
+                      className={`h-full w-full ${collection.lifestyle ? 'object-cover' : 'object-contain'}`} />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-sm text-muted">Image unavailable</div>
+                  )}
+                </div>
+                <div className="p-6">
+                  <h3 className="text-4xl text-walnut">{collection.name}</h3>
+                  <span className="mt-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-walnut">
+                    Explore collection <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
@@ -156,10 +107,10 @@ export default function HomePage() {
       <section className="bg-walnut text-ivory">
         <div className="grid lg:grid-cols-2">
           <img
-            src={`${imageBase}brand/craftsmanship.webp`}
-            alt="Illustration of an artisan finishing walnut furniture"
+            src={`${imageBase}banners/craft-hero.webp`}
+            alt="Furniture craftsmanship studio"
             loading="lazy"
-            className="h-full min-h-[350px] w-full object-contain"
+            className="h-full min-h-[350px] w-full object-cover"
           />
 
           <div className="flex flex-col items-start justify-center px-8 py-16 md:px-16 lg:py-24">

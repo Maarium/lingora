@@ -1,10 +1,11 @@
 import { useCategories, getCategoryLabel } from '../hooks/useCategories'
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams, useLocation } from 'react-router-dom'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import Container from '../components/ui/Container'
 import ProductCard from '../components/product/ProductCard'
 import { useProductStore } from '../store/productStore'
+import { matchesSearch } from '../utils/catalog'
 
 export default function CatalogPage() {
   const dynamicCategories = useCategories()
@@ -19,22 +20,21 @@ export default function CatalogPage() {
   const { category } = useParams()
   const products = useProductStore((state) => state.products)
 
-  const [search, setSearch] = useState('')
+  const [params, setParams] = useSearchParams()
+  const { pathname } = useLocation()
+  const search = params.get('q') ?? ''
+  function setSearch(value: string) {
+    const next = new URLSearchParams(params)
+    if (value) next.set('q', value)
+    else next.delete('q')
+    setParams(next, { replace: true, preventScrollReset: true })
+  }
   const [sort, setSort] = useState('featured')
   const [inStockOnly, setInStockOnly] = useState(false)
 
   const filteredProducts = products
     .filter((product) => !category || product.category === category)
-    .filter((product) => {
-      const query = search.trim().toLowerCase()
-
-      return [
-        product.name,
-        product.description,
-        product.material,
-        getCategoryLabel(product.category),
-      ].some((value) => value.toLowerCase().includes(query))
-    })
+    .filter(product => matchesSearch(product, search))
     .filter((product) => !inStockOnly || product.inStock)
     .sort((a, b) => {
       if (sort === 'price-low') return a.price - b.price
@@ -43,28 +43,31 @@ export default function CatalogPage() {
       return Number(b.featured) - Number(a.featured)
     })
 
-  const title = category
-    ? getCategoryLabel(category)
-    : 'All Furniture'
+  if (category && !dynamicCategories.includes(category)) return <Navigate to="/collections" replace />
+
+  const title = category ? getCategoryLabel(category) : search.trim() || pathname === '/search' ? 'Search furniture' : 'All Furniture'
+
 
   return (
     <>
-      <section className="bg-ivory py-20 text-center">
+      <section className="py-5 md:py-7">
         <Container>
-          <p className="eyebrow mb-5">The Lingora Collection</p>
-          <h1 className="text-5xl md:text-7xl">{title}</h1>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted">
-            Discover thoughtfully designed furniture for
-            beautiful spaces and inspired everyday living.
-          </p>
-        </Container>
-      </section>
 
-      <section className="section-spacing">
-        <Container>
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+
+            <h1 className="font-display text-3xl text-walnut md:text-4xl">
+              {title}
+            </h1>
+
+            <p aria-live="polite" className="text-sm text-muted">
+              {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'}
+            </p>
+
+          </div>
+
           <nav
             aria-label="Furniture categories"
-            className="mb-10 flex flex-wrap gap-3"
+            className="mb-4 flex gap-2 overflow-x-auto pb-2"
           >
             {categories.map((item) => (
               <Link
@@ -72,7 +75,7 @@ export default function CatalogPage() {
                 to={item.slug
                   ? `/collections/${encodeURIComponent(item.slug)}`
                   : '/collections'}
-                className={`border px-5 py-3 text-xs uppercase tracking-widest transition-colors ${
+                className={`shrink-0 border px-4 py-2.5 text-xs uppercase tracking-widest transition-colors ${
                   (category ?? '') === item.slug
                     ? 'border-walnut bg-walnut text-ivory'
                     : 'border-line text-walnut hover:border-walnut'
@@ -83,11 +86,12 @@ export default function CatalogPage() {
             ))}
           </nav>
 
-          <div className="mb-8 grid gap-4 border-y border-line py-6 md:grid-cols-3">
+          <div className="mb-5 grid gap-3 border-y border-line py-3 sm:grid-cols-2 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto]">
             <div className="flex items-center gap-3 border border-line px-4">
               <Search size={18} />
               <input
                 type="search"
+                autoFocus={pathname === '/search'}
                 aria-label="Search furniture"
                 placeholder="Search furniture..."
                 value={search}
@@ -122,12 +126,15 @@ export default function CatalogPage() {
             </label>
           </div>
 
-          <p aria-live="polite" className="mb-8 text-sm text-muted">
-            {filteredProducts.length} products found
-          </p>
 
           {filteredProducts.length > 0 ? (
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={
+      filteredProducts.length === 1
+        ? 'mx-auto grid max-w-md gap-8'
+        : filteredProducts.length === 2
+          ? 'mx-auto grid max-w-4xl gap-8 sm:grid-cols-2'
+          : 'grid gap-8 sm:grid-cols-2 lg:grid-cols-3'
+    }>
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

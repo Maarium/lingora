@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ShoppingBag, Minus, Plus, Trash2 } from 'lucide-react'
 import Container from '../components/ui/Container'
+import PageHero from '../components/common/PageHero'
+import { heroImages } from '../utils/heroImages'
 import { useProductStore } from '../store/productStore'
 import { useShoppingStore } from '../store/shoppingStore'
 import { formatPrice, getImageUrl } from '../utils/formatters'
@@ -17,10 +19,10 @@ export default function CartPage() {
   )
 
   return (
-    <Container className="section-spacing">
-      <p className="eyebrow">Your selections</p>
-      <h1 className="mb-10 font-display text-5xl text-charcoal">Shopping Cart</h1>
-
+    <>
+      <PageHero title="Shopping Cart" eyebrow="Your selections" image={heroImages.cart}
+        description="Review your carefully chosen pieces before checkout." />
+      <Container className="section-spacing">
       {cart.length === 0 ? (
         <div className="py-20 text-center">
           <ShoppingBag size={48} className="mx-auto mb-5 text-gold" />
@@ -78,6 +80,7 @@ export default function CartPage() {
           </aside>
         </div>
       )}
-    </Container>
+      </Container>
+    </>
   )
 }

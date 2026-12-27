@@ -1,20 +1,25 @@
 import { Link } from 'react-router-dom'
 import { Heart, ShoppingBag } from 'lucide-react'
 import { useShoppingStore } from '../../store/shoppingStore'
+import { useProductStore } from '../../store/productStore'
+import { savedProducts } from '../../utils/catalog'
 
-export default function ShoppingCounters() {
-  const count = useShoppingStore((s) =>
-    s.cart.reduce((total, item) => total + item.quantity, 0)
-  )
-  const saved = useShoppingStore((s) => s.wishlist.length)
+export default function ShoppingCounters({ onNavigate }: { onNavigate?: () => void }) {
+  const products = useProductStore(s => s.products)
+  const wishlist = useShoppingStore(s => s.wishlist)
+  const cart = useShoppingStore(s => s.cart)
+  const saved = savedProducts(products, wishlist).length
+  const count = cart.reduce((total, item) => total + item.quantity, 0)
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex gap-3 rounded-full border border-line bg-cream p-3 shadow-elevated">
-      <Link to="/wishlist" aria-label={`Wishlist: ${saved} items`} className="flex items-center gap-1 px-2 text-walnut">
-        <Heart size={19} /><span className="text-xs">{saved}</span>
+    <div className="flex items-center gap-2 sm:gap-4">
+      <Link onClick={onNavigate} to="/wishlist" aria-label={`Wishlist: ${saved} items`} className="relative inline-flex min-h-11 min-w-8 items-center justify-center text-walnut">
+        <Heart size={22} strokeWidth={1.5} />
+        <span className="absolute right-0 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-walnut px-1 text-[10px] leading-none text-white">{saved}</span>
       </Link>
-      <Link to="/cart" aria-label={`Cart: ${count} items`} className="flex items-center gap-1 px-2 text-walnut">
-        <ShoppingBag size={19} /><span className="text-xs">{count}</span>
+      <Link onClick={onNavigate} to="/cart" aria-label={`Cart: ${count} items`} className="relative inline-flex min-h-11 min-w-8 items-center justify-center text-walnut">
+        <ShoppingBag size={22} strokeWidth={1.5} />
+        <span className="absolute right-0 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-walnut px-1 text-[10px] leading-none text-white">{count}</span>
       </Link>
     </div>
   )

@@ -1,19 +1,23 @@
 import { Link } from 'react-router-dom'
 import { Heart } from 'lucide-react'
 import Container from '../components/ui/Container'
+import PageHero from '../components/common/PageHero'
+import { heroImages } from '../utils/heroImages'
 import ProductCard from '../components/product/ProductCard'
 import { useProductStore } from '../store/productStore'
 import { useShoppingStore } from '../store/shoppingStore'
+import { savedProducts } from '../utils/catalog'
 
 export default function WishlistPage() {
   const products = useProductStore((s) => s.products)
   const wishlist = useShoppingStore((s) => s.wishlist)
-  const saved = products.filter((product) => wishlist.includes(product.id))
+  const saved = savedProducts(products, wishlist)
 
   return (
-    <Container className="section-spacing">
-      <p className="eyebrow">Your personal collection</p>
-      <h1 className="mb-10 font-display text-5xl">Wishlist</h1>
+    <>
+      <PageHero title="Wishlist" eyebrow="Your personal collection" image={heroImages.wishlist}
+        description="Keep the pieces you love close at hand." />
+      <Container className="section-spacing">
       {saved.length === 0 ? (
         <div className="py-20 text-center">
           <Heart size={48} className="mx-auto mb-5 text-gold" />
@@ -26,6 +30,7 @@ export default function WishlistPage() {
           {saved.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
       )}
-    </Container>
+      </Container>
+    </>
   )
 }
