@@ -49,27 +49,34 @@ export default function HomePage() {
             description="Distinctive furniture for every space and every moment."
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-7">
             {collections.map((collection) => (
               <Link
                 key={collection.slug}
                 to={`/collections/${encodeURIComponent(collection.slug)}`}
-                className="group block overflow-hidden border border-line bg-cream"
+                className="group flex min-w-0 flex-col overflow-hidden"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-ivory">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-ivory">
                   {collection.image ? (
                     <img src={collection.image} alt={collection.name} loading="lazy"
-                      className={`h-full w-full ${collection.lifestyle ? 'object-cover' : 'object-contain'}`} />
+                      className="h-full w-full object-cover object-center" />
                   ) : (
                     <div className="flex h-full items-center justify-center text-sm text-muted">Image unavailable</div>
                   )}
                 </div>
-                <div className="p-6">
-                  <h3 className="text-4xl text-walnut">{collection.name}</h3>
-                  <span className="mt-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-walnut">
-                    Explore collection <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
+                
+<div className="flex items-start justify-between gap-3 py-4">
+  <h3 className="min-w-0 break-words font-display text-2xl leading-tight text-walnut md:text-3xl">
+    {collection.name}
+  </h3>
+
+  <ArrowRight
+    size={20}
+    aria-hidden="true"
+    className="mt-1 shrink-0 text-walnut transition-transform group-hover:translate-x-1"
+  />
+</div>
+
               </Link>
             ))}
           </div>
@@ -85,7 +92,7 @@ export default function HomePage() {
             description="Discover signature pieces that bring comfort and character to your home."
           />
 
-          <div className="mx-auto mt-12 grid max-w-7xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-4 md:gap-8 lg:grid-cols-3">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

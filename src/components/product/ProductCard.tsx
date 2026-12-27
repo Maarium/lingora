@@ -19,15 +19,17 @@ export default function ProductCard({ product }: ProductCardProps) {
         to={`/products/${product.id}`}
         className="relative block overflow-hidden bg-ivory"
       >
+        
+
         <img
           src={getImageUrl(product.image)}
           alt={product.name}
           loading="lazy"
-          className="aspect-[4/5] w-full object-contain"
+          className="block h-auto w-full object-contain"
         />
 
         {!product.inStock && (
-          <span className="absolute left-4 top-4 bg-charcoal px-3 py-2 text-xs text-white">
+          <span className="absolute left-4 top-4 z-20 bg-charcoal px-3 py-2 text-xs text-white">
             Out of stock
           </span>
         )}

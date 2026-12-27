@@ -223,3 +223,38 @@
   }
 }
 
+
+
+/* LINGORA PROFESSIONAL AUDIT */
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-walnut);
+  outline-offset: 3px;
+}
+
+main article,
+main article a,
+main article h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  main h1 {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+  }
+
+  main article h3 {
+    font-size: clamp(1rem, 4vw, 1.45rem);
+  }
+
+  main article button {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

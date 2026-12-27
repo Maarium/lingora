@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Heart } from 'lucide-react'
 import Container from '../components/ui/Container'
-import PageHero from '../components/common/PageHero'
-import { heroImages } from '../utils/heroImages'
 import ProductCard from '../components/product/ProductCard'
 import { useProductStore } from '../store/productStore'
 import { useShoppingStore } from '../store/shoppingStore'
@@ -15,9 +13,12 @@ export default function WishlistPage() {
 
   return (
     <>
-      <PageHero title="Wishlist" eyebrow="Your personal collection" image={heroImages.wishlist}
-        description="Keep the pieces you love close at hand." />
-      <Container className="section-spacing">
+      <Container className="pt-6 md:pt-8">
+              <h1 className="font-display text-3xl text-walnut md:text-5xl">
+                Wishlist
+              </h1>
+            </Container>
+      <Container className="pb-12 pt-6 md:pb-20 md:pt-8">
       {saved.length === 0 ? (
         <div className="py-20 text-center">
           <Heart size={48} className="mx-auto mb-5 text-gold" />
@@ -26,7 +27,7 @@ export default function WishlistPage() {
           <Link to="/collections" className="inline-block bg-walnut px-8 py-3 text-white">Discover furniture</Link>
         </div>
       ) : (
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 md:gap-8 lg:grid-cols-3 xl:grid-cols-4">
           {saved.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
       )}

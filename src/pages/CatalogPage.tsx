@@ -53,6 +53,19 @@ export default function CatalogPage() {
       <section className="py-5 md:py-7">
         <Container>
 
+          
+          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-2 text-xs text-muted">
+            <Link to="/" className="hover:text-walnut">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/collections" className="hover:text-walnut">Collections</Link>
+            {category && (
+              <>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">{title}</span>
+              </>
+            )}
+          </nav>
+
           <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
 
             <h1 className="font-display text-3xl text-walnut md:text-4xl">
@@ -72,6 +85,7 @@ export default function CatalogPage() {
             {categories.map((item) => (
               <Link
                 key={item.slug}
+                aria-current={(category ?? '') === item.slug ? 'page' : undefined}
                 to={item.slug
                   ? `/collections/${encodeURIComponent(item.slug)}`
                   : '/collections'}
@@ -130,17 +144,17 @@ export default function CatalogPage() {
           {filteredProducts.length > 0 ? (
             <div className={
       filteredProducts.length === 1
-        ? 'mx-auto grid max-w-md gap-8'
+        ? 'mx-auto grid max-w-sm gap-6 md:max-w-md'
         : filteredProducts.length === 2
-          ? 'mx-auto grid max-w-4xl gap-8 sm:grid-cols-2'
-          : 'grid gap-8 sm:grid-cols-2 lg:grid-cols-3'
+          ? 'mx-auto grid max-w-4xl grid-cols-2 gap-4 md:gap-8'
+          : 'grid grid-cols-2 gap-x-4 gap-y-8 md:gap-8 lg:grid-cols-3 xl:grid-cols-4'
     }>
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
           ) : (
-            <div className="bg-ivory px-6 py-20 text-center">
+            <div className="border border-line px-4 py-12 text-center">
               <h2 className="text-4xl">No products found</h2>
 
               <p className="mt-4 text-sm text-muted">

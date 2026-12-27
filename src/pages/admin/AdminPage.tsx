@@ -198,9 +198,11 @@ setNewCategory('')
           <p className="eyebrow">LINGORA</p>
           <h1 className="my-5 font-display text-4xl">Admin Access</h1>
           <p className="mb-6 text-sm text-muted">Manage your furniture collection.</p>
-          <label className="mb-2 block text-sm">Password</label>
+          <label htmlFor="admin-password" className="mb-2 block text-sm">Password</label>
           <input
             type="password"
+            id="admin-password"
+            autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             className={inputClass}

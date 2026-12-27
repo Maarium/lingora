@@ -1,6 +1,8 @@
+import { lazy, Suspense } from 'react'
+import SiteMetadata from './components/common/SiteMetadata'
 import ScrollToTop from './components/common/ScrollToTop'
 import AboutPage from './pages/AboutPage'
-import AdminPage from './pages/admin/AdminPage'
+
 import CartPage from './pages/CartPage'
 import WishlistPage from './pages/WishlistPage'
 import ProductDetailsPage from './pages/ProductDetailsPage'
@@ -13,6 +15,8 @@ import {
 } from 'react-router-dom'
 import StorefrontLayout from './layouts/StorefrontLayout'
 import HomePage from './pages/HomePage'
+
+const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
 
 function PendingPage({ title }: { title: string }) {
   return (
@@ -35,9 +39,14 @@ function PendingPage({ title }: { title: string }) {
 function App() {
   return (
     <HashRouter>
+      <SiteMetadata />
 <ScrollToTop />
       <Routes>
-<Route path="/admin" element={<AdminPage />} />
+<Route path="/admin" element={
+            <Suspense fallback={<div role="status" className="p-8 text-center">Loading dashboard…</div>}>
+              <AdminPage />
+            </Suspense>
+          } />
         <Route element={<StorefrontLayout />}>
           <Route index element={<HomePage />} />
           <Route path="collections" element={<CatalogPage />} />

@@ -1,15 +1,15 @@
 import { Link } from 'react-router-dom'
 import { ShoppingBag, Minus, Plus, Trash2 } from 'lucide-react'
 import Container from '../components/ui/Container'
-import PageHero from '../components/common/PageHero'
-import { heroImages } from '../utils/heroImages'
 import { useProductStore } from '../store/productStore'
 import { useShoppingStore } from '../store/shoppingStore'
 import { formatPrice, getImageUrl } from '../utils/formatters'
 
 export default function CartPage() {
   const products = useProductStore((s) => s.products)
-  const { cart, removeFromCart, updateQuantity, clearCart } = useShoppingStore()
+  const { cart: storedCart, removeFromCart, updateQuantity, clearCart } = useShoppingStore()
+  const activeIds = new Set(products.map(product => product.id))
+  const cart = storedCart.filter(item => activeIds.has(item.productId))
   const subtotal = cart.reduce((total, item) => {
     const product = products.find((p) => p.id === item.productId)
     return total + (product?.inStock ? product.price * item.quantity : 0)
@@ -20,9 +20,12 @@ export default function CartPage() {
 
   return (
     <>
-      <PageHero title="Shopping Cart" eyebrow="Your selections" image={heroImages.cart}
-        description="Review your carefully chosen pieces before checkout." />
-      <Container className="section-spacing">
+      <Container className="pt-6 md:pt-8">
+              <h1 className="font-display text-3xl text-walnut md:text-5xl">
+                Shopping Bag
+              </h1>
+            </Container>
+      <Container className="pb-12 pt-6 md:pb-20 md:pt-8">
       {cart.length === 0 ? (
         <div className="py-20 text-center">
           <ShoppingBag size={48} className="mx-auto mb-5 text-gold" />
