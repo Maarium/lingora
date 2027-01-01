@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Mail, Phone } from 'lucide-react'
 import './ContactPage.css'
@@ -18,19 +19,52 @@ const destination = encodeURIComponent(location.query)
 const mapUrl = `https://www.google.com/maps?q=${destination}&z=16&output=embed`
 const phoneHref = `tel:${contact.phone.replace(/[^+\d]/g, '').replace(/^0/, '+92')}`
 
-function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault()
-
-  const data = new FormData(event.currentTarget)
-  const email = String(data.get('email') ?? '').trim()
-  const message = String(data.get('message') ?? '').trim()
-
-  window.location.href = 'mailto:' + contact.email
-    + '?subject=' + encodeURIComponent('New Lingora enquiry')
-    + '&body=' + encodeURIComponent('Email: ' + email + '\n\n' + message)
-}
-
 export default function ContactPage() {
+  const [feedback, setFeedback] = useState<{ text: string; error: boolean } | null>(null)
+
+  function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const email = String(data.get('email') ?? '').trim()
+    const message = String(data.get('message') ?? '').trim()
+
+    if (!message) {
+      setFeedback({ text: 'Please enter a message.', error: true })
+      return
+    }
+
+    try {
+      const saved: unknown = JSON.parse(
+        localStorage.getItem('lingora-contact-messages') ?? '[]'
+      )
+
+      const messages = Array.isArray(saved) ? saved : []
+
+      localStorage.setItem(
+        'lingora-contact-messages',
+        JSON.stringify([
+          ...messages.slice(-19),
+          { email, message, createdAt: new Date().toISOString() },
+        ])
+      )
+
+      form.reset()
+
+      setFeedback({
+        text: 'Message saved in this browser. No email was sent.',
+        error: false
+      })
+
+    } catch {
+      setFeedback({
+        text: 'Unable to save your message. Please try again.',
+        error: true
+      })
+    }
+  }
+
   return (
     <div className="contact-page">
 
@@ -94,12 +128,21 @@ export default function ContactPage() {
 
             <button type="submit">
               <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
-              Open email draft
+              Send Message
             </button>
 
             <p className="contact-form-note">
-              Opens your email app to send the message.
+              Demo form: messages are saved in this browser only. No email is sent.
             </p>
+
+            {feedback && (
+              <p
+                role={feedback.error ? 'alert' : 'status'}
+                className={feedback.error ? 'text-sm text-error' : 'text-sm text-success'}
+              >
+                {feedback.text}
+              </p>
+            )}
 
           </form>
         </section>
