@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import SiteMetadata from './components/common/SiteMetadata'
 import ScrollToTop from './components/common/ScrollToTop'
 import AboutPage from './pages/AboutPage'
+import ContactPage from './pages/ContactPage'
 
 import CartPage from './pages/CartPage'
 import WishlistPage from './pages/WishlistPage'
@@ -53,6 +54,7 @@ function App() {
           <Route path="collections/:category" element={<CatalogPage />} />
           <Route path="products/:id" element={<ProductDetailsPage />} />
           <Route path="about" element={<AboutPage />} />
+          <Route path="contact" element={<ContactPage />} />
           <Route path="search" element={<CatalogPage />} />
           <Route path="wishlist" element={<WishlistPage />} />
           <Route path="cart" element={<CartPage />} />

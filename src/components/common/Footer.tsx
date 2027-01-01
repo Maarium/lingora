@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 const customerLinks = [
   { name: 'Home', path: '/' },
   { name: 'About Lingora', path: '/about' },
+  { name: 'Contact Us', path: '/contact' },
   { name: 'Search Products', path: '/search' },
   { name: 'Wishlist', path: '/wishlist' },
   { name: 'Shopping Cart', path: '/cart' },

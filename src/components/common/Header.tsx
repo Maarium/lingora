@@ -19,6 +19,7 @@ export default function Header() {
       to: '/collections/' + encodeURIComponent(category),
     })),
     { label: 'About', to: '/about' },
+    { label: 'Contact', to: '/contact' },
   ]
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)

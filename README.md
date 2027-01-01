@@ -19,6 +19,7 @@ https://maarium.github.io/lingora/
 - Live search, category filtering and product sorting.
 - Product details and stock availability.
 - Responsive mobile, tablet and desktop interfaces.
+- Contact page with an interactive map of the planned store location at the University of Narowal and directions.
 
 ### Shopping Cart and Wishlist
 - Add and remove products.

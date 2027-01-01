@@ -108,6 +108,10 @@ export default function SiteMetadata() {
       title = 'About Us'
       description = 'Discover the design philosophy and inspiration behind LINGORA furniture.'
 
+    } else if (pathname === '/contact') {
+      title = 'Contact Us'
+      description = 'Explore the future LINGORA store location at the University of Narowal and get directions.'
+
     } else if (pathname === '/wishlist') {
       title = 'Your Wishlist'
       privatePage = true
