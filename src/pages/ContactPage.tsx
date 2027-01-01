@@ -99,7 +99,7 @@ export default function ContactPage() {
       <div className="contact-composition">
         <section aria-labelledby="form-heading" className="contact-form-panel">
 
-          <form onSubmit={handleContactSubmit} className="contact-form">
+          <form onSubmit={handleContactSubmit} onChange={() => setFeedback(null)} className="contact-form">
 
             <h2 id="form-heading">Send us a message</h2>
 
@@ -128,14 +128,12 @@ export default function ContactPage() {
 
             <button type="submit">
               <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
-              Send Message
+              {feedback && !feedback.error ? 'Saved' : 'Save Message'}
             </button>
 
-            <p className="contact-form-note">
-              Demo form: messages are saved in this browser only. No email is sent.
-            </p>
+            
 
-            {feedback && (
+            {feedback?.error && (
               <p
                 role={feedback.error ? 'alert' : 'status'}
                 className={feedback.error ? 'text-sm text-error' : 'text-sm text-success'}
