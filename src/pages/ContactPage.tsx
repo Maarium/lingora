@@ -33,7 +33,6 @@ function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
 export default function ContactPage() {
   return (
     <div className="contact-page">
-      <div className="contact-composition">
 
         <section
           className="contact-editorial"
@@ -63,6 +62,7 @@ export default function ContactPage() {
           </div>
         </section>
 
+      <div className="contact-composition">
         <section aria-labelledby="form-heading" className="contact-form-panel">
 
           <form onSubmit={handleContactSubmit} className="contact-form">
@@ -103,9 +103,8 @@ export default function ContactPage() {
 
           </form>
         </section>
-      </div>
 
-      <section aria-label="Future store location" className="contact-map">
+        <section aria-label="Future store location" className="contact-map">
         <iframe
           src={mapUrl}
           title="Future Lingora store location — University of Narowal New Campus"
@@ -113,7 +112,8 @@ export default function ContactPage() {
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
         />
-      </section>
+        </section>
+      </div>
 
     </div>
   )
