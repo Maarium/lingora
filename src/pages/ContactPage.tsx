@@ -17,11 +17,16 @@ const locationUrl = `https://www.google.com/maps/search/?api=1&query=${destinati
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-line bg-ivory py-14 text-center md:py-20">
+      <section
+        className="relative bg-cover bg-center bg-no-repeat py-24 text-center md:py-32"
+        style={{
+          backgroundImage: `linear-gradient(rgba(25,20,16,0.55), rgba(25,20,16,0.65)), url(${import.meta.env.BASE_URL}images/banners/living-hero.webp)`,
+        }}
+      >
         <Container>
-          <p className="eyebrow mb-4">Get in touch</p>
-          <h1 className="text-5xl text-walnut md:text-7xl">Contact Us</h1>
-          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted md:text-base">
+          <p className="eyebrow mb-4 text-ivory">Get in touch</p>
+          <h1 className="text-5xl text-white md:text-7xl">Contact Us</h1>
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ivory md:text-base">
             Discover where LINGORA plans to welcome you in the future.
           </p>
         </Container>
