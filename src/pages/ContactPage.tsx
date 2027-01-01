@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react'
 import { Mail, Phone } from 'lucide-react'
-import Container from '../components/ui/Container'
+import './ContactPage.css'
 
 const contact = {
   phone: "0300000000",
@@ -18,9 +18,6 @@ const destination = encodeURIComponent(location.query)
 const mapUrl = `https://www.google.com/maps?q=${destination}&z=16&output=embed`
 const phoneHref = `tel:${contact.phone.replace(/[^+\d]/g, '').replace(/^0/, '+92')}`
 
-const fieldClass =
-  'mt-2 block w-full border border-line bg-white px-4 py-3 text-sm text-charcoal outline-none transition focus:border-walnut focus-visible:outline-walnut'
-
 function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault()
 
@@ -35,57 +32,46 @@ function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
 
 export default function ContactPage() {
   return (
-    <>
-      <section
-        className="bg-cover bg-center bg-no-repeat py-16 text-center text-white md:py-24"
-        style={{
-          backgroundImage: `linear-gradient(rgba(25,20,16,0.66), rgba(25,20,16,0.74)), url(${import.meta.env.BASE_URL}images/banners/living-hero.webp)`,
-        }}
-      >
-        <Container>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-ivory">
-            Get in touch
-          </p>
+    <div className="contact-page">
+      <div className="contact-composition">
 
-          <h1 className="text-5xl text-white md:text-7xl">
-            Contact Us
-          </h1>
+        <section
+          className="contact-editorial"
+          style={{
+            backgroundImage: `linear-gradient(90deg, rgba(30,22,16,.88) 0%, rgba(30,22,16,.57) 48%, rgba(30,22,16,.12) 100%), linear-gradient(0deg, rgba(30,22,16,.5), transparent 60%), url(${import.meta.env.BASE_URL}images/banners/living-hero.webp)`,
+          }}
+        >
+          <div className="contact-editorial-content">
 
-          <div className="mt-7 flex flex-col items-center justify-center gap-2 text-sm sm:flex-row sm:gap-8 md:text-base">
-            <a
-              href={phoneHref}
-              className="inline-flex min-h-11 items-center justify-center gap-2 text-white hover:underline"
-            >
-              <Phone size={18} aria-hidden="true" />
-              {contact.phone}
-            </a>
+            <p className="contact-kicker">Get in touch</p>
 
-            <a
-              href={`mailto:${contact.email}`}
-              className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 text-white hover:underline"
-            >
-              <Mail size={18} className="shrink-0" aria-hidden="true" />
-              <span className="break-all">{contact.email}</span>
-            </a>
+            <h1>Contact Us</h1>
+
+            <div className="contact-channels" aria-label="Contact details">
+
+              <a href={phoneHref}>
+                <Phone size={19} strokeWidth={1.5} aria-hidden="true" />
+                <span>{contact.phone}</span>
+              </a>
+
+              <a href={`mailto:${contact.email}`}>
+                <Mail size={19} strokeWidth={1.5} aria-hidden="true" />
+                <span>{contact.email}</span>
+              </a>
+
+            </div>
           </div>
-        </Container>
-      </section>
+        </section>
 
-      <section aria-labelledby="form-heading" className="bg-cream">
-        <Container className="py-8 md:py-10">
+        <section aria-labelledby="form-heading" className="contact-form-panel">
 
-          <form
-            onSubmit={handleContactSubmit}
-            className="mx-auto grid max-w-2xl gap-4"
-          >
-            <h2 id="form-heading" className="text-center font-display text-3xl text-walnut md:text-4xl">
-              Send us a message
-            </h2>
+          <form onSubmit={handleContactSubmit} className="contact-form">
 
-            <label className="text-sm font-semibold text-walnut">
-              Email Address
+            <h2 id="form-heading">Send us a message</h2>
+
+            <label>
+              <span>Email address</span>
               <input
-                className={fieldClass}
                 type="email"
                 name="email"
                 autoComplete="email"
@@ -95,44 +81,40 @@ export default function ContactPage() {
               />
             </label>
 
-            <label className="text-sm font-semibold text-walnut">
-              Message
+            <label>
+              <span>Message</span>
               <textarea
-                className={fieldClass + ' resize-y'}
                 name="message"
-                rows={4}
-                placeholder="Write your message..."
+                rows={5}
+                placeholder="How can we help?"
                 required
                 maxLength={1500}
               />
             </label>
 
-            <button
-              type="submit"
-              className="inline-flex min-h-12 items-center justify-center gap-2 bg-walnut px-7 py-3 text-sm font-semibold text-white hover:bg-charcoal"
-            >
-              <Mail size={18} aria-hidden="true" />
-              Open Email Draft
+            <button type="submit">
+              <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
+              Open email draft
             </button>
 
-            <p className="text-center text-xs text-muted">
+            <p className="contact-form-note">
               Opens your email app to send the message.
             </p>
+
           </form>
+        </section>
+      </div>
 
-        </Container>
-      </section>
-
-      <section aria-label="Future store location">
+      <section aria-label="Future store location" className="contact-map">
         <iframe
           src={mapUrl}
           title="Future Lingora store location — University of Narowal New Campus"
-          className="block h-[380px] w-full border-0 md:h-[520px]"
           loading="lazy"
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
         />
       </section>
-    </>
+
+    </div>
   )
 }
