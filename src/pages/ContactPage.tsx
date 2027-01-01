@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Mail, Phone } from 'lucide-react'
+import { AlertCircle, CheckCircle, Mail, Phone } from 'lucide-react'
 import './ContactPage.css'
 
 const contact = {
@@ -53,7 +53,7 @@ export default function ContactPage() {
       form.reset()
 
       setFeedback({
-        text: 'Message saved in this browser. No email was sent.',
+        text: 'Message saved successfully.',
         error: false
       })
 
@@ -128,18 +128,25 @@ export default function ContactPage() {
 
             <button type="submit">
               <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
-              {feedback && !feedback.error ? 'Saved' : 'Save Message'}
+              Save Message
             </button>
 
             
 
-            {feedback?.error && (
-              <p
+            {feedback && (
+              <div
                 role={feedback.error ? 'alert' : 'status'}
-                className={feedback.error ? 'text-sm text-error' : 'text-sm text-success'}
+                className={`flex items-center gap-3 rounded-soft border px-4 py-3 text-sm font-medium ${
+                  feedback.error
+                    ? 'border-[#D9A3A0] bg-[#FDF0EE] text-[#982E28]'
+                    : 'border-[#A7C6A8] bg-[#EDF5ED] text-[#365739]'
+                }`}
               >
-                {feedback.text}
-              </p>
+                {feedback.error
+                  ? <AlertCircle size={20} aria-hidden="true" />
+                  : <CheckCircle size={20} aria-hidden="true" />}
+                <span>{feedback.text}</span>
+              </div>
             )}
 
           </form>
